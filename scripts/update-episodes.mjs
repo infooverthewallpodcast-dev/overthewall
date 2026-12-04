@@ -1,6 +1,7 @@
 // Aggiorna data/latest.json con gli ultimi episodi YouTube, gli ultimi shorts e l'ultimo episodio Spotify.
 // Gira ogni ora tramite .github/workflows/update-episodes.yml (Node 20+, nessuna dipendenza).
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { bakeConfig, override } from './config.mjs';
 
 const CHANNEL_ID = 'UCkfp3rFpT_fDmNEAYOgCFtQ';           // @overthewallofficial
 const SPOTIFY_SHOW = 'https://open.spotify.com/show/6iVGgeVR7kIVPfbmB86Rbh';
@@ -8,6 +9,7 @@ const FEED_EPISODES = `https://www.youtube.com/feeds/videos.xml?playlist_id=UULF
 const FEED_SHORTS = `https://www.youtube.com/feeds/videos.xml?playlist_id=UUSH${CHANNEL_ID.slice(2)}`;   // solo shorts
 const OUT = new URL('../data/latest.json', import.meta.url);
 const HTML = new URL('../index.html', import.meta.url);
+const CONFIG = new URL('../data/config.json', import.meta.url);   // scritto dalla dashboard
 const MAX_EPISODES = 7;
 const MAX_SHORTS = 3;
 
@@ -69,8 +71,18 @@ async function latestSpotifyEpisode() {
 }
 
 async function main() {
-  const [episodes, shorts] = await Promise.all([readFeed(FEED_EPISODES, MAX_EPISODES), readFeed(FEED_SHORTS, MAX_SHORTS)]);
-  if (!episodes.length) throw new Error('Feed episodi vuoto: non sovrascrivo i dati');
+  let previous = null;
+  try { previous = JSON.parse(await readFile(OUT, 'utf8')); } catch {}
+  let episodes, shorts;
+  try {
+    [episodes, shorts] = await Promise.all([readFeed(FEED_EPISODES, MAX_EPISODES), readFeed(FEED_SHORTS, MAX_SHORTS)]);
+    if (!episodes.length) throw new Error('feed episodi vuoto');
+  } catch (err) {
+    // YouTube non risponde: tengo i dati di prima ma applico comunque le modifiche della dashboard
+    console.warn('YouTube non raggiungibile, tengo i dati precedenti:', err.message);
+    if (previous) await updateHtml(previous);
+    return;
+  }
 
   const data = {
     youtube: {
@@ -95,8 +107,6 @@ async function main() {
   }
 
   // Scrive solo se i contenuti sono cambiati, così il workflow non committa ogni ora
-  let previous = null;
-  try { previous = JSON.parse(await readFile(OUT, 'utf8')); } catch {}
   if (previous) {
     if (!data.spotify) data.spotify = previous.spotify;
     const { updated, ...rest } = previous;
@@ -114,8 +124,12 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 const nameCase = s => s.toLowerCase().replace(/(^|[\s'’-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase());
 
 async function updateHtml(data) {
-  const e = data.youtube.episodes[0];
-  let html = await readFile(HTML, 'utf8');
+  let cfg = null;
+  try { cfg = JSON.parse(await readFile(CONFIG, 'utf8')); } catch {}
+  const e = { ...data.youtube.episodes[0] };
+  e.url = override(cfg, 'link', 'episodio_youtube', e.url);
+  e.thumb = override(cfg, 'immagini', 'copertina_youtube', e.thumb);
+  let html = bakeConfig(await readFile(HTML, 'utf8'), cfg);
   const set = (re, value) => {
     if (!re.test(html)) throw new Error(`Segnaposto non trovato in index.html: ${re}`);
     html = html.replace(re, (m, before, _old, after) => before + value + after);
@@ -132,8 +146,9 @@ async function updateHtml(data) {
     const n = [p.season && `S${p.season}`, p.episode && `EP.${p.episode}`].filter(Boolean).join(' · ');
     set(/(id="sp-latest-kicker">)([^<]*)(<)/, esc('Ultimo episodio' + (n ? ' · ' + n : '')));
   }
-  if (/\/episode\//.test(data.spotify?.url || '')) {
-    for (const id of ['hero-sp', 'sp-latest-card', 'sp-latest-btn']) set(new RegExp(`(id="${id}" href=")([^"]*)(")`), esc(data.spotify.url));
+  const spUrl = override(cfg, 'link', 'episodio_spotify', /\/episode\//.test(data.spotify?.url || '') ? data.spotify.url : '');
+  if (spUrl) {
+    for (const id of ['hero-sp', 'sp-latest-card', 'sp-latest-btn']) set(new RegExp(`(id="${id}" href=")([^"]*)(")`), esc(spUrl));
   }
   if (data.youtube.shorts.length >= 3) {
     const nl = html.includes('\r\n') ? '\r\n' : '\n'; // mantiene gli a capo del file
