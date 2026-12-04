@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04T10:39:19.694Z",
+  "updated": "2026-12-04T10:54:44.972Z",
   "youtube": {
     "episodes": [
       {
@@ -78,6 +78,61 @@
         "episode": 12,
         "url": "https://www.youtube.com/watch?v=lVn3t1aI-F0",
         "thumb": "https://i.ytimg.com/vi/lVn3t1aI-F0/maxresdefault.jpg"
+      },
+      {
+        "id": "V3Du5_7XShk",
+        "title": "L'IDEA CHE HA RIVOLUZIONATO IL KEBAB A FIRENZE - EP.11 CON ICCHEBAB",
+        "published": "2026-06-26T11:00:37+00:00",
+        "headline": "L'IDEA CHE HA RIVOLUZIONATO IL KEBAB A FIRENZE",
+        "guest": "ICCHEBAB",
+        "season": 1,
+        "episode": 11,
+        "url": "https://www.youtube.com/watch?v=V3Du5_7XShk",
+        "thumb": "https://i.ytimg.com/vi/V3Du5_7XShk/maxresdefault.jpg"
+      },
+      {
+        "id": "VYc02XHn87w",
+        "title": "DA PROMESSA A TALENT SCOUT - EP.10 CON MICHELE FRATINI",
+        "published": "2026-06-17T11:00:02+00:00",
+        "headline": "DA PROMESSA A TALENT SCOUT",
+        "guest": "MICHELE FRATINI",
+        "season": 1,
+        "episode": 10,
+        "url": "https://www.youtube.com/watch?v=VYc02XHn87w",
+        "thumb": "https://i.ytimg.com/vi/VYc02XHn87w/maxresdefault.jpg"
+      },
+      {
+        "id": "melSK7h7aiE",
+        "title": "DA PASSIONE FIORENTINA A LABARO VIOLA - EP.9 CON FLAVIO OGNISSANTI",
+        "published": "2026-06-12T11:00:17+00:00",
+        "headline": "DA PASSIONE FIORENTINA A LABARO VIOLA",
+        "guest": "FLAVIO OGNISSANTI",
+        "season": 1,
+        "episode": 9,
+        "url": "https://www.youtube.com/watch?v=melSK7h7aiE",
+        "thumb": "https://i.ytimg.com/vi/melSK7h7aiE/maxresdefault.jpg"
+      },
+      {
+        "id": "0Og0InXAzao",
+        "title": "LA VOCE DI RADIO NOSTALGIA - EP.8 CON ANDREA SECCI",
+        "published": "2026-05-29T11:00:02+00:00",
+        "headline": "LA VOCE DI RADIO NOSTALGIA",
+        "guest": "ANDREA SECCI",
+        "season": 1,
+        "episode": 8,
+        "url": "https://www.youtube.com/watch?v=0Og0InXAzao",
+        "thumb": "https://i.ytimg.com/vi/0Og0InXAzao/maxresdefault.jpg"
+      },
+      {
+        "id": "N0nEkWyx8gc",
+        "title": "IL SORRISO COME RISPOSTA ALLE DIFFICOLTÀ - EP.7 CON ALESSIA PICCINI",
+        "published": "2026-05-15T12:00:43+00:00",
+        "headline": "IL SORRISO COME RISPOSTA ALLE DIFFICOLTÀ",
+        "guest": "ALESSIA PICCINI",
+        "season": 1,
+        "episode": 7,
+        "url": "https://www.youtube.com/watch?v=N0nEkWyx8gc",
+        "thumb": "https://i.ytimg.com/vi/N0nEkWyx8gc/maxresdefault.jpg"
       }
     ],
     "shorts": [
