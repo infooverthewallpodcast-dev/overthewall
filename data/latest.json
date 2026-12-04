@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04T10:37:15.249Z",
+  "updated": "2026-12-04T10:39:19.694Z",
   "youtube": {
     "episodes": [
       {
@@ -106,7 +106,8 @@
   },
   "spotify": {
     "title": "TRAMVIA, DEGRADO E SICUREZZA A FIRENZE - CON ALBERTO MARTINI (EP.6 S2)",
-    "thumb": "https://image-cdn-fa.spotifycdn.com/image/ab6772ab000015be76828fa70f5a6a9ea9ef2b86",
-    "url": "https://open.spotify.com/show/6iVGgeVR7kIVPfbmB86Rbh"
+    "url": "https://open.spotify.com/episode/1MGm9iMEfm2uq6MxnphnFy",
+    "published": "2026-11-27T12:00:00Z",
+    "show": "https://open.spotify.com/show/6iVGgeVR7kIVPfbmB86Rbh"
   }
 }
