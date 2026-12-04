@@ -27,14 +27,15 @@ Per un'uscita fuori calendario basta *Actions → Aggiorna ultimi episodi → Ru
 A ogni giro legge:
 - gli episodi integrali del canale YouTube (playlist `UULF…`, esclude gli shorts);
 - gli ultimi shorts (playlist `UUSH…`);
-- l'ultimo episodio su Spotify (oEmbed).
+- l'ultimo episodio su Spotify (pagina pubblica "embed" dello show, senza chiavi API).
 
 Se c'è qualcosa di nuovo aggiorna `data/latest.json` e i valori di `index.html` (link, copertina, testi), fa il commit e GitHub Pages ripubblica il sito.
 La pagina legge il file e aggiorna da sola:
 - il pulsante **Ultimo episodio** → apre l'ultimo episodio pubblicato sul canale;
 - la card YouTube (copertina, stagione, episodio, ospite, titolo);
 - il blocco **Gli ultimi episodi** (6 copertine precedenti);
-- le 3 anteprime nel blocco TikTok e il titolo nel player Spotify.
+- le 3 anteprime nel blocco TikTok;
+- il blocco Spotify: titolo, stagione/episodio e i pulsanti **Ascolta l'episodio** e **Spotify** (in alto) → aprono l'ultimo episodio su Spotify.
 
 Se il file non si carica, il pulsante apre l'elenco video del canale.
 
@@ -67,7 +68,8 @@ Sito 100% statico: caricabile su qualsiasi hosting.
 Il sito è pubblicato con **GitHub Pages** sul dominio del file `CNAME`.
 
 ## Link configurati
-- Ultimo episodio → ultimo episodio integrale del canale YouTube (automatico)
+- Guarda l'episodio → ultimo episodio integrale del canale YouTube (automatico)
+- Ascolta l'episodio / Spotify (in alto) → ultimo episodio su Spotify (automatico)
 - YouTube, Spotify, TikTok, Instagram → profili ufficiali
 - Racconta la tua storia → Google Form
 - Sostieni il progetto → GoFundMe

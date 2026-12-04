@@ -212,7 +212,7 @@ svg{flex-shrink:0}
 .player .pbtn svg{width:16px;height:16px;margin-left:2px}
 .player .pinfo{min-width:0;flex:1;display:flex;flex-direction:column;gap:6px}
 .player .pk{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-dark)}
-.player .pt{font-size:13px;font-weight:700;line-height:1.3;color:#fff;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.player .pt{font-size:13px;font-weight:700;line-height:1.3;color:#fff;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .player .bar{height:3px;border-radius:2px;background:rgba(255,255,255,.14);overflow:hidden}
 .player .bar i{display:block;height:100%;width:38%;background:var(--spotify);border-radius:inherit}
 
@@ -227,16 +227,17 @@ svg{flex-shrink:0}
 
 /* ---------- INSTAGRAM ---------- */
 .c-ig .eyebrow{color:#C13584}
-.ig-layout{display:flex;flex-direction:column;gap:14px;flex:1}
-.ig-main{display:flex;flex-direction:column;gap:14px;min-width:0}
-.ig-head{display:flex;align-items:center;gap:12px}
-.ig-avatar{width:56px;height:56px;border-radius:50%;padding:3px;flex-shrink:0;
+.ig-layout{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;flex:1;width:100%}
+.c-ig .title{text-align:center}
+.ig-profile{display:flex;flex-direction:column;align-items:center;gap:4px}
+.ig-avatar{width:84px;height:84px;border-radius:50%;padding:3px;flex-shrink:0;margin-bottom:8px;
   background:conic-gradient(from 210deg,#FEDA75,#FA7E1E,#D62976,#962FBF,#4F5BD5,#FEDA75);
   box-shadow:0 10px 20px -8px rgba(214,36,159,.6)}
 .ig-avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid #fff;background:#fff}
-.handle{font-weight:800;font-size:14px}
-.handle small{display:block;font-weight:500;font-size:12px;color:var(--muted);margin-top:2px}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.handle{font-weight:800;font-size:15px;line-height:1.3}
+.ig-bio{font-weight:500;font-size:13px;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0;padding:0;list-style:none}
+.c-ig .ig-layout .btn{align-self:stretch;margin-top:auto}
 .tags li{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--ink);background:var(--paper);border:1px solid var(--line);padding:7px 11px;border-radius:999px}
 .tags svg{width:13px;height:13px;color:var(--red)}
 
@@ -285,7 +286,7 @@ footer{margin-top:28px;display:flex;flex-direction:column;align-items:center;gap
   .c-hero,.c-yt{grid-column:span 12;grid-row:auto}
   .c-sp,.c-tt{grid-column:span 6}
   .c-ig{grid-column:span 12}
-  .c-ig .ig-layout{display:grid;grid-template-columns:1fr auto;gap:14px 24px;align-items:end}
+  .c-ig .ig-layout .btn{align-self:center;width:100%;max-width:380px}
   .eps-list{grid-template-columns:repeat(2,1fr)}
 }
 /* ---------- MOBILE ---------- */
@@ -293,7 +294,6 @@ footer{margin-top:28px;display:flex;flex-direction:column;align-items:center;gap
   :root{--gap:12px;--radius:22px}
   .bento>*{grid-column:1/-1!important}
   .card{padding:22px 18px}
-  .c-ig .ig-layout{display:flex;flex-direction:column;align-items:stretch}
   .hero-actions{grid-template-columns:1fr}
   .cta-row .btn,.collab-actions,.collab-actions .btn{width:100%}
   .collab-actions{display:grid;grid-template-columns:1fr 1.4fr}
@@ -331,7 +331,7 @@ footer{margin-top:28px;display:flex;flex-direction:column;align-items:center;gap
       <div class="hero-actions">
         <!-- href = ultimo episodio pubblicato: lo riscrive scripts/update-episodes.mjs e lo conferma la pagina leggendo data/latest.json -->
         <a class="btn btn-red" id="hero-latest" href="https://www.youtube.com/watch?v=8XFKvHCiB3k" target="_blank" rel="noopener"><svg><use href="#i-youtube"/></svg>Guarda l'episodio</a>
-        <a class="btn btn-ink" href="https://open.spotify.com/show/6iVGgeVR7kIVPfbmB86Rbh" target="_blank" rel="noopener"><svg style="color:var(--spotify)"><use href="#i-spotify"/></svg>Spotify</a>
+        <a class="btn btn-ink" id="hero-sp" href="https://open.spotify.com/episode/1MGm9iMEfm2uq6MxnphnFy" aria-label="Spotify: ascolta l'ultimo episodio" target="_blank" rel="noopener"><svg style="color:var(--spotify)"><use href="#i-spotify"/></svg>Spotify</a>
       </div>
       <div class="follow">
         <span>Seguici su</span>
@@ -378,7 +378,7 @@ footer{margin-top:28px;display:flex;flex-direction:column;align-items:center;gap
 
     <!-- SPOTIFY -->
     <section class="card dark lift c-sp" aria-labelledby="h-sp">
-      <a class="stretch" tabindex="-1" aria-hidden="true" href="https://open.spotify.com/show/6iVGgeVR7kIVPfbmB86Rbh" target="_blank" rel="noopener"></a>
+      <a class="stretch" id="sp-latest-card" href="https://open.spotify.com/episode/1MGm9iMEfm2uq6MxnphnFy" tabindex="-1" aria-hidden="true" target="_blank" rel="noopener"></a>
       <span class="eyebrow"><svg><use href="#i-spotify"/></svg>Audio</span>
       <div class="media-row">
         <div class="cover"><img src="assets/spotify-cover.jpg" width="640" height="640" alt="Copertina del podcast su Spotify" loading="lazy"></div>
@@ -387,12 +387,12 @@ footer{margin-top:28px;display:flex;flex-direction:column;align-items:center;gap
           <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
         </div>
       </div>
-      <p class="desc">Tutti gli episodi, ovunque vuoi.</p>
+      <p class="desc">L'ultimo episodio in audio, ovunque vuoi.</p>
       <div class="player" aria-hidden="true">
         <span class="pbtn"><svg><use href="#u-play"/></svg></span>
-        <span class="pinfo"><span class="pk">Ultimo episodio</span><span class="pt" id="sp-latest-title">TRAMVIA, DEGRADO E SICUREZZA A FIRENZE — CON ALBERTO MARTINI</span><span class="bar"><i></i></span></span>
+        <span class="pinfo"><span class="pk" id="sp-latest-kicker">Ultimo episodio · S2 · EP.6</span><span class="pt" id="sp-latest-title">TRAMVIA, DEGRADO E SICUREZZA A FIRENZE — CON ALBERTO MARTINI</span><span class="bar"><i></i></span></span>
       </div>
-      <a class="btn btn-spotify block push" href="https://open.spotify.com/show/6iVGgeVR7kIVPfbmB86Rbh" target="_blank" rel="noopener"><svg><use href="#i-spotify"/></svg>Ascolta ora</a>
+      <a class="btn btn-spotify block push" id="sp-latest-btn" href="https://open.spotify.com/episode/1MGm9iMEfm2uq6MxnphnFy" target="_blank" rel="noopener"><svg><use href="#i-spotify"/></svg>Ascolta l'episodio</a>
     </section>
 
     <!-- TIKTOK -->
@@ -414,20 +414,19 @@ footer{margin-top:28px;display:flex;flex-direction:column;align-items:center;gap
     <!-- INSTAGRAM -->
     <section class="card light lift c-ig" aria-labelledby="h-ig">
       <a class="stretch" tabindex="-1" aria-hidden="true" href="https://www.instagram.com/overthewallofficial/" target="_blank" rel="noopener"></a>
-      <span class="eyebrow"><svg><use href="#i-instagram"/></svg>Community</span>
       <div class="ig-layout">
-        <div class="ig-main">
-          <h2 id="h-ig" class="title">Seguici su <em>Instagram</em></h2>
-          <div class="ig-head">
-            <span class="ig-avatar"><img src="assets/ig-avatar.jpg" width="150" height="150" alt="Foto profilo Instagram di Over The Wall" loading="lazy"></span>
-            <span class="handle">@overthewallofficial<small>Dietro le quinte, ospiti e novità.</small></span>
-          </div>
-          <ul class="tags" aria-label="Cosa trovi">
-            <li><svg><use href="#u-users"/></svg>Ospiti</li>
-            <li><svg><use href="#u-mic"/></svg>Episodi</li>
-            <li><svg><use href="#u-camera"/></svg>Backstage</li>
-          </ul>
+        <span class="eyebrow"><svg><use href="#i-instagram"/></svg>Community</span>
+        <h2 id="h-ig" class="title">Seguici su <em>Instagram</em></h2>
+        <div class="ig-profile">
+          <span class="ig-avatar"><img src="assets/ig-avatar.jpg" width="150" height="150" alt="Foto profilo Instagram di Over The Wall" loading="lazy"></span>
+          <span class="handle">@overthewallofficial</span>
+          <span class="ig-bio">Dietro le quinte, ospiti e novità.</span>
         </div>
+        <ul class="tags" aria-label="Cosa trovi">
+          <li><svg><use href="#u-users"/></svg>Ospiti</li>
+          <li><svg><use href="#u-mic"/></svg>Episodi</li>
+          <li><svg><use href="#u-camera"/></svg>Backstage</li>
+        </ul>
         <a class="btn btn-ink block push" href="https://www.instagram.com/overthewallofficial/" target="_blank" rel="noopener"><svg><use href="#i-instagram"/></svg>Seguici</a>
       </div>
     </section>
@@ -506,9 +505,12 @@ footer{margin-top:28px;display:flex;flex-direction:column;align-items:center;gap
     var m=t.match(/^(.*?)\s*[-–—]\s*CON\s+(.+?)\s*\(/i)||t.match(/^(.*?)\s*[-–—]\s*EP\.?\s*\d+\s*CON\s+(.+)$/i);
     return m?{headline:m[1],guest:m[2]}:{headline:t,guest:''};
   }
-  function setSpotify(title){
-    var p=parseTitle(title);
-    $('sp-latest-title').textContent=p.guest?p.headline+' — CON '+p.guest.toUpperCase():title;
+  function setSpotify(s){
+    var p=parseTitle(s.title);
+    $('sp-latest-title').textContent=p.guest?p.headline+' — CON '+p.guest.toUpperCase():s.title;
+    var k=s.title.match(/\bS\s*(\d+)/i),n=s.title.match(/\bEP\.?\s*(\d+)/i);
+    $('sp-latest-kicker').textContent='Ultimo episodio'+(n?' · '+(k?'S'+k[1]+' · ':'')+'EP.'+n[1]:'');
+    if(s.url&&/\/episode\//.test(s.url)){$('sp-latest-card').href=s.url;$('sp-latest-btn').href=s.url;$('hero-sp').href=s.url}
   }
   function render(data){
     var eps=(data.youtube&&data.youtube.episodes)||[];
@@ -541,13 +543,10 @@ footer{margin-top:28px;display:flex;flex-direction:column;align-items:center;gap
         return '<figure><img src="'+esc(s.thumb)+'" width="360" height="640" alt="" loading="lazy" onerror="otwThumbFallback(this,\''+esc(s.id)+'\')"><svg><use href="#u-play"/></svg></figure>';
       }).join('');
     }
-    if(data.spotify&&data.spotify.title) setSpotify(data.spotify.title);
+    if(data.spotify&&data.spotify.title) setSpotify(data.spotify);
   }
 
   fetch('data/latest.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw r;return r.json()}).then(render).catch(function(){});
-  // Spotify risponde anche direttamente al browser: titolo fresco anche tra un giro e l'altro della Action
-  fetch('https://open.spotify.com/oembed?url='+encodeURIComponent('https://open.spotify.com/show/6iVGgeVR7kIVPfbmB86Rbh'))
-    .then(function(r){return r.json()}).then(function(o){if(o&&o.title)setSpotify(o.title)}).catch(function(){});
 })();
 
 document.querySelectorAll('[data-copy]').forEach(function(b){
