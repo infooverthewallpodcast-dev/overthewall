@@ -1,21 +1,49 @@
 # Over The Wall — Landing Page
 
 Landing page a pagina singola (link-in-bio / bento grid) per il podcast **Over The Wall**.
-HTML statico + Tailwind CSS (CDN). Nessuna build necessaria.
+HTML + CSS statici, nessuna build necessaria. Gli ultimi episodi si aggiornano da soli.
 
 ## Struttura cartella
 
 ```
-landing page/
-├── index.html              ← la pagina (apri questo)
+├── index.html              ← la pagina
 ├── favicon.png             ← icona scheda browser
-├── README.md
+├── CNAME                   ← dominio www.overthewallpodcast.com (GitHub Pages)
+├── data/latest.json        ← ultimi episodi, shorts e Spotify (scritto dalla Action, non modificare a mano)
+├── scripts/update-episodes.mjs        ← legge i feed di YouTube e Spotify e scrive data/latest.json
+├── .github/workflows/update-episodes.yml ← esegue lo script ogni ora
 └── assets/
     ├── logo-light.png      ← logo trasparente (WALL nero) per sfondi chiari
     ├── logo-dark.png       ← logo trasparente (WALL bianco) per sfondi scuri
     ├── wall.jpg            ← texture muro mattonato
     └── source/             ← file originali ad alta risoluzione (non usati dal sito)
 ```
+
+## Aggiornamento automatico degli episodi
+
+Gli episodi escono il venerdì a settimane alterne alle 13:00. La GitHub Action **Aggiorna ultimi episodi**
+controlla ogni 5 minuti il venerdì dalle 12:00 alle 17:00 (ora italiana) e ogni ora negli altri momenti.
+Per un'uscita fuori calendario basta *Actions → Aggiorna ultimi episodi → Run workflow* (anche dall'app GitHub sul telefono).
+A ogni giro legge:
+- gli episodi integrali del canale YouTube (playlist `UULF…`, esclude gli shorts);
+- gli ultimi shorts (playlist `UUSH…`);
+- l'ultimo episodio su Spotify (oEmbed).
+
+Se c'è qualcosa di nuovo aggiorna `data/latest.json` e i valori di `index.html` (link, copertina, testi), fa il commit e GitHub Pages ripubblica il sito.
+La pagina legge il file e aggiorna da sola:
+- il pulsante **Ultimo episodio** → apre l'ultimo episodio pubblicato sul canale;
+- la card YouTube (copertina, stagione, episodio, ospite, titolo);
+- il blocco **Gli ultimi episodi** (6 copertine precedenti);
+- le 3 anteprime nel blocco TikTok e il titolo nel player Spotify.
+
+Se il file non si carica, il pulsante apre l'elenco video del canale.
+
+Prima attivazione: *Settings → Actions → General → Workflow permissions → Read and write*,
+poi *Actions → Aggiorna ultimi episodi → Run workflow*.
+Nota: GitHub sospende le Action programmate dopo 60 giorni senza attività nel repository; in quel caso basta riattivarla dalla scheda Actions.
+
+Titoli riconosciuti: `TITOLO - CON OSPITE (S2 EP.5)`, `TITOLO - CON OSPITE (EP.6 S2)` e `TITOLO - EP.12 CON OSPITE` (stagione 1).
+Con altri formati la pagina mostra il titolo intero.
 
 ## Anteprima locale
 
@@ -36,15 +64,20 @@ Sito 100% statico: caricabile su qualsiasi hosting.
 - **Cloudflare Pages** / **GitHub Pages** — collega il repo.
 - **Hosting classico (cPanel/FTP)** — carica tutto il contenuto della cartella nella `public_html`.
 
-### Prima di pubblicare
-1. Nel `<head>` di `index.html` sostituisci `https://tuodominio.com` con il dominio reale (tag `canonical`, `og:*`, `twitter:*`).
-2. Collega il dominio dal pannello dell'hosting (DNS: record A/CNAME forniti dal provider).
+Il sito è pubblicato con **GitHub Pages** sul dominio del file `CNAME`.
 
 ## Link configurati
+- Ultimo episodio → ultimo episodio integrale del canale YouTube (automatico)
 - YouTube, Spotify, TikTok, Instagram → profili ufficiali
 - Racconta la tua storia → Google Form
 - Sostieni il progetto → GoFundMe
 - Contatti → info@overthewallpodcast.com (copia + mailto)
 
+## Statistiche (Microsoft Clarity)
+Progetto Clarity `xv0p3lf83h`, lo stesso di prima. Oltre a registrazioni e mappe di calore, ogni clic sui pulsanti
+viene salvato come evento personalizzato (*Clarity → Filtri → Eventi personalizzati*):
+`guarda_episodio`, `youtube`, `spotify`, `tiktok`, `instagram`, `racconta_storia`, `sostieni_gofundme`, `email`, `copia_email`.
+
 ## Note
-- Tailwind è caricato via CDN: serve connessione internet. Per un sito totalmente offline/ottimizzato, compilare Tailwind in un CSS statico.
+- Icone dei social: loghi ufficiali (Simple Icons) incorporati nella pagina, nessuna libreria esterna.
+- Font da Google Fonts; copertine e anteprime caricate da YouTube (i.ytimg.com).
