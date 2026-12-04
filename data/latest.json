@@ -1,0 +1,112 @@
+{
+  "updated": "2026-12-04T10:33:55.413Z",
+  "youtube": {
+    "episodes": [
+      {
+        "id": "8XFKvHCiB3k",
+        "title": "TRAMVIA, DEGRADO E SICUREZZA A FIRENZE - CON ALBERTO MARTINI (EP.6 S2)",
+        "published": "2026-11-27T12:00:31+00:00",
+        "headline": "TRAMVIA, DEGRADO E SICUREZZA A FIRENZE",
+        "guest": "ALBERTO MARTINI",
+        "season": 2,
+        "episode": 6,
+        "url": "https://www.youtube.com/watch?v=8XFKvHCiB3k",
+        "thumb": "https://i.ytimg.com/vi/8XFKvHCiB3k/maxresdefault.jpg"
+      },
+      {
+        "id": "OI2zEDcZycU",
+        "title": "FIRENZE RACCONTATA DA UNA ROMANA - CON MICHELA MICHELI (S2 EP.5)",
+        "published": "2026-11-13T12:00:30+00:00",
+        "headline": "FIRENZE RACCONTATA DA UNA ROMANA",
+        "guest": "MICHELA MICHELI",
+        "season": 2,
+        "episode": 5,
+        "url": "https://www.youtube.com/watch?v=OI2zEDcZycU",
+        "thumb": "https://i.ytimg.com/vi/OI2zEDcZycU/maxresdefault.jpg"
+      },
+      {
+        "id": "y_d1Blin-l4",
+        "title": "DENTRO IL CALCIOMERCATO - CON LORENZO LEPORE (S2 EP.4)",
+        "published": "2026-10-30T12:00:46+00:00",
+        "headline": "DENTRO IL CALCIOMERCATO",
+        "guest": "LORENZO LEPORE",
+        "season": 2,
+        "episode": 4,
+        "url": "https://www.youtube.com/watch?v=y_d1Blin-l4",
+        "thumb": "https://i.ytimg.com/vi/y_d1Blin-l4/maxresdefault.jpg"
+      },
+      {
+        "id": "uuOhnYoSzgE",
+        "title": "FARE DEL BENE PUÒ DIVENTARE UN LAVORO? - CON JACOPO CECCHI (S2 EP.3)",
+        "published": "2026-10-16T11:00:23+00:00",
+        "headline": "FARE DEL BENE PUÒ DIVENTARE UN LAVORO?",
+        "guest": "JACOPO CECCHI",
+        "season": 2,
+        "episode": 3,
+        "url": "https://www.youtube.com/watch?v=uuOhnYoSzgE",
+        "thumb": "https://i.ytimg.com/vi/uuOhnYoSzgE/maxresdefault.jpg"
+      },
+      {
+        "id": "3mdKvSuxFwU",
+        "title": "LA CELIACHIA È DAVVERO UN INCUBO? - CON GIORGIA ASCOLESE (S2 EP.2)",
+        "published": "2026-10-02T11:00:01+00:00",
+        "headline": "LA CELIACHIA È DAVVERO UN INCUBO?",
+        "guest": "GIORGIA ASCOLESE",
+        "season": 2,
+        "episode": 2,
+        "url": "https://www.youtube.com/watch?v=3mdKvSuxFwU",
+        "thumb": "https://i.ytimg.com/vi/3mdKvSuxFwU/maxresdefault.jpg"
+      },
+      {
+        "id": "3pPtLdDENME",
+        "title": "DENTRO LA COMICITÀ TOSCANA - CON GIANMARIA VASSALLO (S2 EP.1)",
+        "published": "2026-09-18T11:00:32+00:00",
+        "headline": "DENTRO LA COMICITÀ TOSCANA",
+        "guest": "GIANMARIA VASSALLO",
+        "season": 2,
+        "episode": 1,
+        "url": "https://www.youtube.com/watch?v=3pPtLdDENME",
+        "thumb": "https://i.ytimg.com/vi/3pPtLdDENME/maxresdefault.jpg"
+      },
+      {
+        "id": "lVn3t1aI-F0",
+        "title": "QUELLO CHE NON SAI DI PIETRO - EP.12 CON WIKIPEDRO",
+        "published": "2026-07-10T11:00:07+00:00",
+        "headline": "QUELLO CHE NON SAI DI PIETRO",
+        "guest": "WIKIPEDRO",
+        "season": 1,
+        "episode": 12,
+        "url": "https://www.youtube.com/watch?v=lVn3t1aI-F0",
+        "thumb": "https://i.ytimg.com/vi/lVn3t1aI-F0/maxresdefault.jpg"
+      }
+    ],
+    "shorts": [
+      {
+        "id": "Upni3ExSK9Q",
+        "title": "l’odissea del ponte da verrazzano 😂",
+        "published": "2026-12-03T12:00:15+00:00",
+        "url": "https://www.youtube.com/shorts/Upni3ExSK9Q",
+        "thumb": "https://i.ytimg.com/vi/Upni3ExSK9Q/oardefault.jpg"
+      },
+      {
+        "id": "OAxz2QfqjKU",
+        "title": "alberto martini contro la sindaca e l’assessore alla mobilità di firenze ⚜️",
+        "published": "2026-12-02T12:00:15+00:00",
+        "url": "https://www.youtube.com/shorts/OAxz2QfqjKU",
+        "thumb": "https://i.ytimg.com/vi/OAxz2QfqjKU/oardefault.jpg"
+      },
+      {
+        "id": "7vLH-sM8uLA",
+        "title": "firenze è davvero MORTA? ⚜️",
+        "published": "2026-12-01T12:00:39+00:00",
+        "url": "https://www.youtube.com/shorts/7vLH-sM8uLA",
+        "thumb": "https://i.ytimg.com/vi/7vLH-sM8uLA/oardefault.jpg"
+      }
+    ]
+  },
+  "spotify": {
+    "title": "TRAMVIA, DEGRADO E SICUREZZA A FIRENZE - CON ALBERTO MARTINI (EP.6 S2)",
+    "thumb": "https://image-cdn-ak.spotifycdn.com/image/ab6772ab000015be76828fa70f5a6a9ea9ef2b86",
+    "url": "https://open.spotify.com/show/6iVGgeVR7kIVPfbmB86Rbh"
+  }
+}
