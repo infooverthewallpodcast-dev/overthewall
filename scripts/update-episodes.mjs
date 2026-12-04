@@ -10,7 +10,7 @@ const FEED_SHORTS = `https://www.youtube.com/feeds/videos.xml?playlist_id=UUSH${
 const OUT = new URL('../data/latest.json', import.meta.url);
 const HTML = new URL('../index.html', import.meta.url);
 const CONFIG = new URL('../data/config.json', import.meta.url);   // scritto dalla dashboard
-const MAX_EPISODES = 7;
+const MAX_EPISODES = 12;
 const MAX_SHORTS = 3;
 
 const decode = s => s
