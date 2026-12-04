@@ -53,6 +53,21 @@ async function readFeed(url, max) {
   }));
 }
 
+// La pagina "embed" pubblica dello show contiene l'ultimo episodio uscito (id, titolo, data): nessuna chiave API necessaria
+async function latestSpotifyEpisode() {
+  const html = await getText(`https://open.spotify.com/embed/show/${SPOTIFY_SHOW.split('/').pop()}`);
+  const m = html.match(/<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/);
+  if (!m) throw new Error('dati embed Spotify non trovati');
+  const e = JSON.parse(m[1])?.props?.pageProps?.state?.data?.entity;
+  if (!e || e.type !== 'episode' || !/^[A-Za-z0-9]{22}$/.test(e.id || '')) throw new Error('ultimo episodio Spotify non trovato');
+  return {
+    title: e.title || e.name,
+    url: `https://open.spotify.com/episode/${e.id}`,
+    published: e.releaseDate?.isoString || '',
+    show: SPOTIFY_SHOW,
+  };
+}
+
 async function main() {
   const [episodes, shorts] = await Promise.all([readFeed(FEED_EPISODES, MAX_EPISODES), readFeed(FEED_SHORTS, MAX_SHORTS)]);
   if (!episodes.length) throw new Error('Feed episodi vuoto: non sovrascrivo i dati');
@@ -74,10 +89,9 @@ async function main() {
   };
 
   try {
-    const o = JSON.parse(await getText(`https://open.spotify.com/oembed?url=${encodeURIComponent(SPOTIFY_SHOW)}`));
-    data.spotify = { title: o.title, thumb: o.thumbnail_url, url: SPOTIFY_SHOW };
+    data.spotify = await latestSpotifyEpisode();
   } catch (err) {
-    console.warn('Spotify non raggiungibile, salto:', err.message);
+    console.warn('Spotify non raggiungibile, tengo i dati precedenti:', err.message);
   }
 
   // Scrive solo se i contenuti sono cambiati, così il workflow non committa ogni ora
@@ -115,6 +129,11 @@ async function updateHtml(data) {
   if (data.spotify?.title) {
     const p = parseTitle(data.spotify.title);
     set(/(id="sp-latest-title">)([^<]*)(<)/, esc(p.guest ? `${p.headline} — CON ${p.guest.toUpperCase()}` : data.spotify.title));
+    const n = [p.season && `S${p.season}`, p.episode && `EP.${p.episode}`].filter(Boolean).join(' · ');
+    set(/(id="sp-latest-kicker">)([^<]*)(<)/, esc('Ultimo episodio' + (n ? ' · ' + n : '')));
+  }
+  if (/\/episode\//.test(data.spotify?.url || '')) {
+    for (const id of ['hero-sp', 'sp-latest-card', 'sp-latest-btn']) set(new RegExp(`(id="${id}" href=")([^"]*)(")`), esc(data.spotify.url));
   }
   if (data.youtube.shorts.length >= 3) {
     const nl = html.includes('\r\n') ? '\r\n' : '\n'; // mantiene gli a capo del file
