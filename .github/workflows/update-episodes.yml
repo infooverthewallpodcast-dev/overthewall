@@ -1,0 +1,43 @@
+name: Aggiorna ultimi episodi
+
+on:
+  schedule:
+    # Gli episodi escono il venerdì a settimane alterne alle 13:00 (ora italiana):
+    # il venerdì controlla ogni 5 minuti dalle 11:00 alle 14:55 UTC (12:00–16:55 in Italia, anche con l'ora legale).
+    # Controllare tutti i venerdì costa niente (senza novità non fa commit) e regge anche cambi di calendario.
+    - cron: '*/5 11-14 * * 5'
+    # Controllo orario sempre attivo: copre uscite in altri giorni o orari.
+    - cron: '17 * * * *'
+  workflow_dispatch:        # avvio manuale da GitHub → Actions
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-episodes
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Leggi feed YouTube e Spotify
+        run: node scripts/update-episodes.mjs
+
+      - name: Pubblica se ci sono novità
+        run: |
+          if git diff --quiet -- data/latest.json index.html && [ -z "$(git ls-files --others --exclude-standard data/latest.json)" ]; then
+            echo "Nessun nuovo episodio."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/latest.json index.html
+          git commit -m "Aggiorna ultimi episodi"
+          git push
