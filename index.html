@@ -115,7 +115,7 @@ svg{flex-shrink:0}
 .eyebrow svg{width:14px;height:14px}
 .title{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.98;letter-spacing:.01em;margin:0;font-size:clamp(28px,3vw,36px)}
 .title em{font-style:normal;color:var(--red)}
-.desc{margin:0;font-size:14px;line-height:1.55;font-weight:500;color:var(--muted)}
+.desc{margin:0;font-size:14px;line-height:1.55;font-weight:500;color:var(--muted);text-wrap:pretty}
 .dark .desc{color:rgba(255,255,255,.72)}
 .red .desc{color:rgba(255,255,255,.85)}
 .push{margin-top:auto}
@@ -185,7 +185,30 @@ svg{flex-shrink:0}
 .all-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;font-weight:700;font-size:14px;background:var(--paper);border:1px solid var(--line);transition:background-color .2s}
 .all-link svg{width:18px;height:18px;color:var(--yt)}
 @media (hover:hover){.all-link:hover{background:var(--paper-2)}}
-.eps-list{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 -10px;padding:0;list-style:none}
+.eps-rail{position:relative;margin:0 -10px}
+.eps-list{position:relative;display:flex;gap:6px;margin:0;padding:0 10px;list-style:none;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-left:10px;scrollbar-width:none;-webkit-overflow-scrolling:touch;outline:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--fl,0px),#000 calc(100% - var(--fr,56px)),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 var(--fl,0px),#000 calc(100% - var(--fr,56px)),transparent 100%)}
+.eps-list::-webkit-scrollbar{display:none}
+.eps-list:focus-visible{box-shadow:0 0 0 2px var(--red);border-radius:18px}
+.eps-list li{flex:0 0 calc((100% - 20px) / 3.25);scroll-snap-align:start;min-width:0}
+.eps-rail:not(.at-start) .eps-list{--fl:40px}
+.eps-rail.at-end .eps-list{--fr:0px}
+.ep-new{position:absolute;left:8px;top:8px;background:var(--red);color:#fff;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:5px 8px;border-radius:6px;box-shadow:0 6px 14px rgba(0,0,0,.3)}
+.eps-nav{position:absolute;top:var(--nt,32%);transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 24px -8px rgba(11,11,12,.45);transition:opacity .25s,transform .25s,background-color .2s;z-index:2}
+.eps-nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.eps-nav.prev{left:2px}.eps-nav.next{right:2px}
+.eps-rail.at-start .eps-nav.prev,.eps-rail.at-end .eps-nav.next{opacity:0;pointer-events:none;transform:translateY(-50%) scale(.8)}
+@media (hover:hover){.eps-nav:hover{background:var(--paper)}}
+@media (hover:none){.eps-nav{display:none}}
+.eps-foot{display:flex;align-items:center;gap:14px;margin-top:2px}
+.eps-hint{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap;transition:opacity .4s}
+.eps-hint .swipe{position:relative;width:30px;height:18px;border-radius:9px;background:var(--paper-2);overflow:hidden;flex:none}
+.eps-hint .swipe i{position:absolute;top:5px;left:5px;width:8px;height:8px;border-radius:50%;background:var(--red);animation:otwSwipe 1.8s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes otwSwipe{0%{transform:translateX(12px);opacity:0}20%{opacity:1}70%{transform:translateX(0);opacity:1}100%{transform:translateX(0);opacity:0}}
+.c-eps.touched .eps-hint{opacity:.45}.c-eps.touched .eps-hint .swipe i{animation:none;opacity:0}
+.eps-bar{position:relative;flex:1;height:4px;border-radius:4px;background:var(--paper-2);overflow:hidden;min-width:60px}
+.eps-bar i{position:absolute;inset:0 auto 0 0;width:30%;border-radius:4px;background:var(--red);transition:width .2s}
+@media (prefers-reduced-motion:reduce){.eps-hint .swipe i{animation:none;transform:none}}
 .ep{display:flex;flex-direction:column;gap:10px;height:100%;border-radius:18px;padding:10px 10px 14px;transition:background-color .25s}
 @media (hover:hover){.ep:hover{background:var(--paper)}.ep:hover .ep-thumb img{transform:scale(1.05)}}
 .ep-thumb{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--paper-2);box-shadow:0 0 0 1px var(--line),0 10px 22px -12px rgba(11,11,12,.45)}
@@ -235,7 +258,8 @@ svg{flex-shrink:0}
   box-shadow:0 10px 20px -8px rgba(214,36,159,.6)}
 .ig-avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid #fff;background:#fff}
 .handle{font-weight:800;font-size:15px;line-height:1.3}
-.ig-bio{font-weight:500;font-size:13px;color:var(--muted)}
+.ig-name{font-weight:600;font-size:13px;color:var(--ink)}
+.ig-bio{font-weight:500;font-size:13px;line-height:1.5;color:var(--muted);margin-top:6px;text-wrap:balance}
 .tags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0;padding:0;list-style:none}
 .c-ig .ig-layout .btn{align-self:stretch;margin-top:auto}
 .tags li{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--ink);background:var(--paper);border:1px solid var(--line);padding:7px 11px;border-radius:999px}
@@ -258,7 +282,7 @@ svg{flex-shrink:0}
 .c-collab{flex-direction:row;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
   background:radial-gradient(70% 140% at 100% 0%,rgba(227,27,35,.28),transparent 60%),linear-gradient(165deg,rgba(23,23,26,.78),rgba(11,11,12,.95)),url(assets/wall.jpg) center/cover,var(--ink)}
 .c-collab .eyebrow{color:var(--red)}
-.mail{display:inline-block;padding:10px 0;font-weight:700;font-size:clamp(16px,2.2vw,22px);word-break:break-all;color:#fff}
+.mail{display:inline-block;padding:12px 0;font-weight:700;font-size:clamp(16px,2.2vw,22px);word-break:break-all;color:#fff}
 @media (hover:hover){.mail:hover{text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:4px}}
 .collab-actions{display:flex;gap:10px;flex-wrap:wrap}
 
@@ -287,7 +311,7 @@ footer{margin-top:28px;display:flex;flex-direction:column;align-items:center;gap
   .c-sp,.c-tt{grid-column:span 6}
   .c-ig{grid-column:span 12}
   .c-ig .ig-layout .btn{align-self:center;width:100%;max-width:380px}
-  .eps-list{grid-template-columns:repeat(2,1fr)}
+  .eps-list li{flex-basis:calc((100% - 20px) / 2.25)}
 }
 /* ---------- MOBILE ---------- */
 @media (max-width:639px){
@@ -301,9 +325,12 @@ footer{margin-top:28px;display:flex;flex-direction:column;align-items:center;gap
   .clips{gap:6px}
   .title{font-size:30px}
   .all-link{width:100%;justify-content:center}
-  .eps-list{display:flex;gap:2px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:0 8px;scroll-padding-left:8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-  .eps-list::-webkit-scrollbar{display:none}
-  .eps-list li{flex:0 0 78%;scroll-snap-align:start}
+  .eps-rail{margin:0 -18px}
+  .eps-list{gap:2px;padding:0 8px;scroll-padding-left:8px}
+  .eps-list li{flex-basis:80%}
+  .eps-foot{flex-direction:column;align-items:stretch;gap:10px}
+  .eps-hint{justify-content:center}
+  .eps-bar{flex:none;width:100%}
 }
 </style>
 
@@ -324,35 +351,35 @@ footer{margin-top:28px;display:flex;flex-direction:column;align-items:center;gap
 
     <!-- HERO -->
     <section class="card light c-hero" aria-labelledby="h-hero">
-      <span class="eyebrow"><i class="live-dot"></i>The Official Podcast</span>
-      <h1 id="h-hero" style="margin:0"><img class="logo" src="assets/logo-light.png" width="380" height="535" alt="Over The Wall — The Official Podcast"></h1>
-      <p class="quote"><span class="q">«</span>Oltre ogni muro c'è una storia da raccontare.<span class="q">»</span></p>
-      <p class="hero-sub">Scrivici e raccontaci la tua. 🎙️</p>
+      <span class="eyebrow"><i class="live-dot"></i><span data-t="hero_eyebrow">The Official Podcast</span></span>
+      <h1 id="h-hero" style="margin:0"><img class="logo" data-i="logo" src="assets/logo-light.png" width="380" height="535" alt="Over The Wall — The Official Podcast"></h1>
+      <p class="quote"><span class="q">«</span><span data-t="hero_quote">Oltre ogni muro c'è una storia da raccontare.</span><span class="q">»</span></p>
+      <p class="hero-sub"><span data-t="hero_sub">Scrivici e raccontaci la tua. 🎙️</span></p>
       <div class="hero-actions">
         <!-- href = ultimo episodio pubblicato: lo riscrive scripts/update-episodes.mjs e lo conferma la pagina leggendo data/latest.json -->
-        <a class="btn btn-red" id="hero-latest" href="https://www.youtube.com/watch?v=8XFKvHCiB3k" target="_blank" rel="noopener"><svg><use href="#i-youtube"/></svg>Guarda l'episodio</a>
-        <a class="btn btn-ink" id="hero-sp" href="https://open.spotify.com/episode/1MGm9iMEfm2uq6MxnphnFy" aria-label="Spotify: ascolta l'ultimo episodio" target="_blank" rel="noopener"><svg style="color:var(--spotify)"><use href="#i-spotify"/></svg>Spotify</a>
+        <a class="btn btn-red" id="hero-latest" href="https://www.youtube.com/watch?v=8XFKvHCiB3k" target="_blank" rel="noopener"><svg><use href="#i-youtube"/></svg><span data-t="hero_btn_yt">Guarda l'episodio</span></a>
+        <a class="btn btn-ink" id="hero-sp" href="https://open.spotify.com/episode/1MGm9iMEfm2uq6MxnphnFy" aria-label="Spotify: ascolta l'ultimo episodio" target="_blank" rel="noopener"><svg style="color:var(--spotify)"><use href="#i-spotify"/></svg><span data-t="hero_btn_sp">Spotify</span></a>
       </div>
       <div class="follow">
         <span>Seguici su</span>
-        <a class="icon-btn i-yt" href="https://www.youtube.com/@overthewallofficial" target="_blank" rel="noopener" aria-label="YouTube"><svg><use href="#i-youtube"/></svg></a>
-        <a class="icon-btn i-ig" href="https://www.instagram.com/overthewallofficial/" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-instagram"/></svg></a>
-        <a class="icon-btn i-tt" href="https://www.tiktok.com/@overthewallofficial?_r=1&_t=zn-91jclkarjqk" target="_blank" rel="noopener" aria-label="TikTok"><svg><use href="#i-tiktok"/></svg></a>
-        <a class="icon-btn i-sp" href="https://open.spotify.com/show/6iVGgeVR7kIVPfbmB86Rbh" target="_blank" rel="noopener" aria-label="Spotify"><svg><use href="#i-spotify"/></svg></a>
+        <a class="icon-btn i-yt" data-l="youtube" href="https://www.youtube.com/@overthewallofficial" target="_blank" rel="noopener" aria-label="YouTube"><svg><use href="#i-youtube"/></svg></a>
+        <a class="icon-btn i-ig" data-l="instagram" href="https://www.instagram.com/overthewallofficial/" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-instagram"/></svg></a>
+        <a class="icon-btn i-tt" data-l="tiktok" href="https://www.tiktok.com/@overthewallofficial?_r=1&amp;_t=zn-91jclkarjqk" target="_blank" rel="noopener" aria-label="TikTok"><svg><use href="#i-tiktok"/></svg></a>
+        <a class="icon-btn i-sp" data-l="spotify" href="https://open.spotify.com/show/6iVGgeVR7kIVPfbmB86Rbh" target="_blank" rel="noopener" aria-label="Spotify"><svg><use href="#i-spotify"/></svg></a>
       </div>
     </section>
 
     <!-- YOUTUBE: ULTIMO EPISODIO -->
     <section class="card dark lift c-yt" aria-labelledby="h-yt">
       <a class="stretch" id="yt-latest-card" href="https://www.youtube.com/watch?v=8XFKvHCiB3k" tabindex="-1" aria-hidden="true" target="_blank" rel="noopener"></a>
-      <span class="eyebrow"><svg><use href="#i-youtube"/></svg>Video · YouTube</span>
+      <span class="eyebrow"><svg><use href="#i-youtube"/></svg><span data-t="yt_eyebrow">Video · YouTube</span></span>
       <div>
-        <h2 id="h-yt" class="title">Guarda su <em>YouTube</em></h2>
-        <p class="desc" style="margin-top:8px">Episodi integrali e interviste con gli ospiti.</p>
+        <h2 id="h-yt" class="title"><span data-t="yt_title">Guarda su <em>YouTube</em></span></h2>
+        <p class="desc" style="margin-top:8px"><span data-t="yt_desc">Episodi integrali e interviste con gli ospiti.</span></p>
       </div>
       <a class="thumb" id="yt-latest-link" href="https://www.youtube.com/watch?v=8XFKvHCiB3k" target="_blank" rel="noopener" aria-label="Guarda l'ultimo episodio su YouTube">
         <img id="yt-latest-img" src="https://i.ytimg.com/vi/8XFKvHCiB3k/maxresdefault.jpg" width="1280" height="720" alt="Copertina episodio: TRAMVIA, DEGRADO E SICUREZZA A FIRENZE - CON ALBERTO MARTINI (EP.6 S2)" fetchpriority="high">
-        <span class="badge"><i></i>Ultimo episodio</span>
+        <span class="badge"><i></i><span data-t="yt_badge">Ultimo episodio</span></span>
         <span class="play"><svg><use href="#u-play"/></svg></span>
       </a>
       <div class="ep-meta">
@@ -360,7 +387,7 @@ footer{margin-top:28px;display:flex;flex-direction:column;align-items:center;gap
         <p class="ep-title" id="yt-latest-title">TRAMVIA, DEGRADO E SICUREZZA A FIRENZE</p>
       </div>
       <div class="push">
-        <a class="btn btn-red block" id="yt-latest-btn" href="https://www.youtube.com/watch?v=8XFKvHCiB3k" target="_blank" rel="noopener"><svg><use href="#i-youtube"/></svg>Guarda l'episodio</a>
+        <a class="btn btn-red block" id="yt-latest-btn" href="https://www.youtube.com/watch?v=8XFKvHCiB3k" target="_blank" rel="noopener"><svg><use href="#i-youtube"/></svg><span data-t="yt_btn">Guarda l'episodio</span></a>
       </div>
     </section>
 
@@ -368,95 +395,104 @@ footer{margin-top:28px;display:flex;flex-direction:column;align-items:center;gap
     <section class="card light c-eps" id="eps" aria-labelledby="h-eps" hidden>
       <div class="eps-head">
         <div style="display:flex;flex-direction:column;gap:10px">
-          <span class="eyebrow"><svg><use href="#i-youtube"/></svg>Episodi</span>
-          <h2 id="h-eps" class="title">Gli ultimi <em>episodi</em></h2>
+          <span class="eyebrow"><svg><use href="#i-youtube"/></svg><span data-t="eps_eyebrow">Episodi</span></span>
+          <h2 id="h-eps" class="title"><span data-t="eps_title">Gli ultimi <em>episodi</em></span></h2>
         </div>
-        <a class="all-link" href="https://www.youtube.com/@overthewallofficial" target="_blank" rel="noopener"><svg><use href="#i-youtube"/></svg>Tutti gli episodi</a>
+        <a class="all-link" data-l="youtube" href="https://www.youtube.com/@overthewallofficial" target="_blank" rel="noopener"><svg><use href="#i-youtube"/></svg><span data-t="eps_all">Tutti gli episodi</span></a>
       </div>
-      <ul class="eps-list" id="eps-list"></ul>
+      <div class="eps-rail at-start" id="eps-rail">
+        <ul class="eps-list" id="eps-list" tabindex="0" aria-label="Ultimi episodi: scorri in orizzontale"></ul>
+        <button class="eps-nav prev" type="button" data-dir="-1" aria-label="Episodi più recenti"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="eps-nav next" type="button" data-dir="1" aria-label="Episodi precedenti"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <div class="eps-foot" aria-hidden="true">
+        <span class="eps-hint"><span class="swipe"><i></i></span><span data-t="eps_hint">Scorri per vedere gli altri episodi</span></span>
+        <span class="eps-bar"><i id="eps-bar"></i></span>
+      </div>
     </section>
 
     <!-- SPOTIFY -->
     <section class="card dark lift c-sp" aria-labelledby="h-sp">
       <a class="stretch" id="sp-latest-card" href="https://open.spotify.com/episode/1MGm9iMEfm2uq6MxnphnFy" tabindex="-1" aria-hidden="true" target="_blank" rel="noopener"></a>
-      <span class="eyebrow"><svg><use href="#i-spotify"/></svg>Audio</span>
+      <span class="eyebrow"><svg><use href="#i-spotify"/></svg><span data-t="sp_eyebrow">Audio</span></span>
       <div class="media-row">
-        <div class="cover"><img src="assets/spotify-cover.jpg" width="640" height="640" alt="Copertina del podcast su Spotify" loading="lazy"></div>
+        <div class="cover"><img data-i="copertina_spotify" src="assets/spotify-cover.jpg" width="640" height="640" alt="Copertina del podcast su Spotify" loading="lazy"></div>
         <div>
-          <h2 id="h-sp" class="title">Ascolta su<br>Spotify</h2>
+          <h2 id="h-sp" class="title"><span data-t="sp_title">Ascolta su<br>Spotify</span></h2>
           <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
         </div>
       </div>
-      <p class="desc">L'ultimo episodio in audio, ovunque vuoi.</p>
+      <p class="desc"><span data-t="sp_desc">Ascolta l'ultimo episodio dove e quando vuoi.</span></p>
       <div class="player" aria-hidden="true">
         <span class="pbtn"><svg><use href="#u-play"/></svg></span>
         <span class="pinfo"><span class="pk" id="sp-latest-kicker">Ultimo episodio · S2 · EP.6</span><span class="pt" id="sp-latest-title">TRAMVIA, DEGRADO E SICUREZZA A FIRENZE — CON ALBERTO MARTINI</span><span class="bar"><i></i></span></span>
       </div>
-      <a class="btn btn-spotify block push" id="sp-latest-btn" href="https://open.spotify.com/episode/1MGm9iMEfm2uq6MxnphnFy" target="_blank" rel="noopener"><svg><use href="#i-spotify"/></svg>Ascolta l'episodio</a>
+      <a class="btn btn-spotify block push" id="sp-latest-btn" href="https://open.spotify.com/episode/1MGm9iMEfm2uq6MxnphnFy" target="_blank" rel="noopener"><svg><use href="#i-spotify"/></svg><span data-t="sp_btn">Ascolta l'episodio</span></a>
     </section>
 
     <!-- TIKTOK -->
     <section class="card dark lift c-tt" aria-labelledby="h-tt">
-      <a class="stretch" tabindex="-1" aria-hidden="true" href="https://www.tiktok.com/@overthewallofficial?_r=1&_t=zn-91jclkarjqk" target="_blank" rel="noopener"></a>
-      <span class="eyebrow"><svg><use href="#i-tiktok"/></svg>Shorts</span>
+      <a class="stretch" tabindex="-1" aria-hidden="true" data-l="tiktok" href="https://www.tiktok.com/@overthewallofficial?_r=1&amp;_t=zn-91jclkarjqk" target="_blank" rel="noopener"></a>
+      <span class="eyebrow"><svg><use href="#i-tiktok"/></svg><span data-t="tt_eyebrow">Shorts</span></span>
       <div>
-        <h2 id="h-tt" class="title">Seguici su<br>TikTok</h2>
-        <p class="desc" style="margin-top:8px">Le clip più virali in 60 secondi.</p>
+        <h2 id="h-tt" class="title"><span data-t="tt_title">Seguici su<br>TikTok</span></h2>
+        <p class="desc" style="margin-top:8px"><span data-t="tt_desc">Le clip più virali in 60 secondi.</span></p>
       </div>
       <div class="clips" id="tt-clips" aria-hidden="true">
         <figure><img src="https://i.ytimg.com/vi/Upni3ExSK9Q/oardefault.jpg" width="360" height="640" alt="" loading="lazy"><svg><use href="#u-play"/></svg></figure>
         <figure><img src="https://i.ytimg.com/vi/OAxz2QfqjKU/oardefault.jpg" width="360" height="640" alt="" loading="lazy"><svg><use href="#u-play"/></svg></figure>
         <figure><img src="https://i.ytimg.com/vi/7vLH-sM8uLA/oardefault.jpg" width="360" height="640" alt="" loading="lazy"><svg><use href="#u-play"/></svg></figure>
       </div>
-      <a class="btn btn-white block push" href="https://www.tiktok.com/@overthewallofficial?_r=1&_t=zn-91jclkarjqk" target="_blank" rel="noopener"><svg><use href="#i-tiktok"/></svg>Guarda le clip</a>
+      <a class="btn btn-white block push" data-l="tiktok" href="https://www.tiktok.com/@overthewallofficial?_r=1&amp;_t=zn-91jclkarjqk" target="_blank" rel="noopener"><svg><use href="#i-tiktok"/></svg><span data-t="tt_btn">Guarda le clip</span></a>
     </section>
 
     <!-- INSTAGRAM -->
     <section class="card light lift c-ig" aria-labelledby="h-ig">
-      <a class="stretch" tabindex="-1" aria-hidden="true" href="https://www.instagram.com/overthewallofficial/" target="_blank" rel="noopener"></a>
+      <a class="stretch" tabindex="-1" aria-hidden="true" data-l="instagram" href="https://www.instagram.com/overthewallofficial/" target="_blank" rel="noopener"></a>
       <div class="ig-layout">
-        <span class="eyebrow"><svg><use href="#i-instagram"/></svg>Community</span>
-        <h2 id="h-ig" class="title">Seguici su <em>Instagram</em></h2>
+        <span class="eyebrow"><svg><use href="#i-instagram"/></svg><span data-t="ig_eyebrow">Community</span></span>
+        <h2 id="h-ig" class="title"><span data-t="ig_title">Seguici su <em>Instagram</em></span></h2>
         <div class="ig-profile">
-          <span class="ig-avatar"><img src="assets/ig-avatar.jpg" width="150" height="150" alt="Foto profilo Instagram di Over The Wall" loading="lazy"></span>
-          <span class="handle">@overthewallofficial</span>
-          <span class="ig-bio">Dietro le quinte, ospiti e novità.</span>
+          <span class="ig-avatar"><img data-i="foto_instagram" src="assets/ig-avatar.jpg" width="150" height="150" alt="Foto profilo Instagram di Over The Wall" loading="lazy"></span>
+          <span class="handle"><span data-t="ig_handle">@overthewallofficial</span></span>
+          <span class="ig-name"><span data-t="ig_name">Over The Wall - The Official Podcast</span></span>
+          <span class="ig-bio"><span data-t="ig_bio">🧱 Oltre ogni muro c’è una storia da raccontare.<br>💬 Scrivici e raccontaci la tua.</span></span>
         </div>
-        <ul class="tags" aria-label="Cosa trovi">
-          <li><svg><use href="#u-users"/></svg>Ospiti</li>
-          <li><svg><use href="#u-mic"/></svg>Episodi</li>
-          <li><svg><use href="#u-camera"/></svg>Backstage</li>
+        <ul class="tags" aria-label="In evidenza sul profilo">
+          <li><svg><use href="#u-mic"/></svg><span data-t="ig_tag1">Episodi</span></li>
+          <li><svg><use href="#u-users"/></svg><span data-t="ig_tag2">Ospiti</span></li>
+          <li><svg><use href="#u-heart"/></svg><span data-t="ig_tag3">Chi siamo</span></li>
         </ul>
-        <a class="btn btn-ink block push" href="https://www.instagram.com/overthewallofficial/" target="_blank" rel="noopener"><svg><use href="#i-instagram"/></svg>Seguici</a>
+        <a class="btn btn-ink block push" data-l="instagram" href="https://www.instagram.com/overthewallofficial/" target="_blank" rel="noopener"><svg><use href="#i-instagram"/></svg><span data-t="ig_btn">Seguici</span></a>
       </div>
     </section>
 
     <!-- RACCONTA LA TUA STORIA -->
     <section class="card red lift c-story" aria-labelledby="h-story">
-      <a class="stretch" tabindex="-1" aria-hidden="true" href="https://docs.google.com/forms/d/e/1FAIpQLSc5ijfENBVPDzXZKiD5JN7aNNtSDwjP14AnBlw5Uv9tarf9GQ/viewform" target="_blank" rel="noopener"></a>
+      <a class="stretch" tabindex="-1" aria-hidden="true" data-l="storia" href="https://docs.google.com/forms/d/e/1FAIpQLSc5ijfENBVPDzXZKiD5JN7aNNtSDwjP14AnBlw5Uv9tarf9GQ/viewform" target="_blank" rel="noopener"></a>
       <svg class="deco-mic" aria-hidden="true"><use href="#u-mic"/></svg>
       <div class="split">
-        <span class="eyebrow"><svg><use href="#u-mega"/></svg>Partecipa</span>
-        <h2 id="h-story" class="title">Racconta<br>la tua storia</h2>
-        <p class="desc">Potresti essere il prossimo ospite.</p>
+        <span class="eyebrow"><svg><use href="#u-mega"/></svg><span data-t="st_eyebrow">Partecipa</span></span>
+        <h2 id="h-story" class="title"><span data-t="st_title">Racconta<br>la tua storia</span></h2>
+        <p class="desc"><span data-t="st_desc">Potresti essere il prossimo ospite.</span></p>
         <div class="cta-row push">
-          <a class="btn btn-white red-text" href="https://docs.google.com/forms/d/e/1FAIpQLSc5ijfENBVPDzXZKiD5JN7aNNtSDwjP14AnBlw5Uv9tarf9GQ/viewform" target="_blank" rel="noopener"><svg><use href="#u-send"/></svg>Proponi la storia</a>
-          <span class="powered"><svg><use href="#i-googleforms"/></svg>Modulo Google</span>
+          <a class="btn btn-white red-text" data-l="storia" href="https://docs.google.com/forms/d/e/1FAIpQLSc5ijfENBVPDzXZKiD5JN7aNNtSDwjP14AnBlw5Uv9tarf9GQ/viewform" target="_blank" rel="noopener"><svg><use href="#u-send"/></svg><span data-t="st_btn">Proponi la storia</span></a>
+          <span class="powered"><svg><use href="#i-googleforms"/></svg><span data-t="st_note">Modulo Google</span></span>
         </div>
       </div>
     </section>
 
     <!-- SOSTIENI -->
     <section class="card light lift c-fund" aria-labelledby="h-fund">
-      <a class="stretch" tabindex="-1" aria-hidden="true" href="https://www.gofundme.com/f/supportaci-con-una-donazione?attribution_id=sl:316f9814-9c59-48c9-a62c-1507d35f88d7&lang=it_IT&ts=1770689797&utm_campaign=man_sharesheet_dash&utm_medium=customer&utm_source=copy_link" target="_blank" rel="noopener"></a>
+      <a class="stretch" tabindex="-1" aria-hidden="true" data-l="gofundme" href="https://www.gofundme.com/f/supportaci-con-una-donazione?attribution_id=sl:316f9814-9c59-48c9-a62c-1507d35f88d7&amp;lang=it_IT&amp;ts=1770689797&amp;utm_campaign=man_sharesheet_dash&amp;utm_medium=customer&amp;utm_source=copy_link" target="_blank" rel="noopener"></a>
       <svg class="deco-heart" aria-hidden="true"><use href="#u-heart"/></svg>
       <div class="split">
-        <span class="eyebrow"><svg><use href="#u-heart"/></svg>Supporto</span>
-        <h2 id="h-fund" class="title">Sostieni<br>il progetto</h2>
-        <p class="desc">Ogni contributo fa la differenza.</p>
+        <span class="eyebrow"><svg><use href="#u-heart"/></svg><span data-t="fd_eyebrow">Supporto</span></span>
+        <h2 id="h-fund" class="title"><span data-t="fd_title">Sostieni<br>il progetto</span></h2>
+        <p class="desc"><span data-t="fd_desc">Ogni contributo fa la differenza.</span></p>
         <div class="cta-row push">
-          <a class="btn btn-gofundme" href="https://www.gofundme.com/f/supportaci-con-una-donazione?attribution_id=sl:316f9814-9c59-48c9-a62c-1507d35f88d7&lang=it_IT&ts=1770689797&utm_campaign=man_sharesheet_dash&utm_medium=customer&utm_source=copy_link" target="_blank" rel="noopener"><svg><use href="#u-heart"/></svg>Dona su GoFundMe</a>
-          <span class="powered"><svg><use href="#i-gofundme"/></svg>Donazione tramite GoFundMe</span>
+          <a class="btn btn-gofundme" data-l="gofundme" href="https://www.gofundme.com/f/supportaci-con-una-donazione?attribution_id=sl:316f9814-9c59-48c9-a62c-1507d35f88d7&amp;lang=it_IT&amp;ts=1770689797&amp;utm_campaign=man_sharesheet_dash&amp;utm_medium=customer&amp;utm_source=copy_link" target="_blank" rel="noopener"><svg><use href="#u-heart"/></svg><span data-t="fd_btn">Dona su GoFundMe</span></a>
+          <span class="powered"><svg><use href="#i-gofundme"/></svg><span data-t="fd_note">Donazione tramite GoFundMe</span></span>
         </div>
       </div>
     </section>
@@ -464,13 +500,13 @@ footer{margin-top:28px;display:flex;flex-direction:column;align-items:center;gap
     <!-- COLLABORAZIONI -->
     <section class="card dark c-collab" id="contatti" aria-labelledby="h-collab">
       <div style="display:flex;flex-direction:column;gap:10px;min-width:0">
-        <span class="eyebrow"><svg><use href="#u-shake"/></svg>Collaborazioni</span>
-        <h2 id="h-collab" class="title">Lavoriamo insieme</h2>
-        <a class="mail" href="mailto:info@overthewallpodcast.com">info@overthewallpodcast.com</a>
+        <span class="eyebrow"><svg><use href="#u-shake"/></svg><span data-t="co_eyebrow">Collaborazioni</span></span>
+        <h2 id="h-collab" class="title"><span data-t="co_title">Lavoriamo insieme</span></h2>
+        <a class="mail" data-l="email" href="mailto:info@overthewallpodcast.com"><span data-t="email">info@overthewallpodcast.com</span></a>
       </div>
       <div class="collab-actions">
-        <button class="btn btn-ghost copy" type="button" data-copy="info@overthewallpodcast.com"><svg><use href="#u-copy"/></svg>Copia</button>
-        <a class="btn btn-red" href="mailto:info@overthewallpodcast.com"><svg><use href="#u-mail"/></svg>Scrivici</a>
+        <button class="btn btn-ghost copy" type="button" data-copy="info@overthewallpodcast.com"><svg><use href="#u-copy"/></svg><span data-t="co_copy">Copia</span></button>
+        <a class="btn btn-red" data-l="email" href="mailto:info@overthewallpodcast.com"><svg><use href="#u-mail"/></svg><span data-t="co_write">Scrivici</span></a>
       </div>
     </section>
 
@@ -478,12 +514,12 @@ footer{margin-top:28px;display:flex;flex-direction:column;align-items:center;gap
 
   <footer>
     <div class="foot-icons">
-      <a class="icon-btn i-ig" href="https://www.instagram.com/overthewallofficial/" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-instagram"/></svg></a>
-      <a class="icon-btn i-yt" href="https://www.youtube.com/@overthewallofficial" target="_blank" rel="noopener" aria-label="YouTube"><svg><use href="#i-youtube"/></svg></a>
-      <a class="icon-btn i-tt" href="https://www.tiktok.com/@overthewallofficial?_r=1&_t=zn-91jclkarjqk" target="_blank" rel="noopener" aria-label="TikTok"><svg><use href="#i-tiktok"/></svg></a>
-      <a class="icon-btn i-sp" href="https://open.spotify.com/show/6iVGgeVR7kIVPfbmB86Rbh" target="_blank" rel="noopener" aria-label="Spotify"><svg><use href="#i-spotify"/></svg></a>
+      <a class="icon-btn i-ig" data-l="instagram" href="https://www.instagram.com/overthewallofficial/" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-instagram"/></svg></a>
+      <a class="icon-btn i-yt" data-l="youtube" href="https://www.youtube.com/@overthewallofficial" target="_blank" rel="noopener" aria-label="YouTube"><svg><use href="#i-youtube"/></svg></a>
+      <a class="icon-btn i-tt" data-l="tiktok" href="https://www.tiktok.com/@overthewallofficial?_r=1&amp;_t=zn-91jclkarjqk" target="_blank" rel="noopener" aria-label="TikTok"><svg><use href="#i-tiktok"/></svg></a>
+      <a class="icon-btn i-sp" data-l="spotify" href="https://open.spotify.com/show/6iVGgeVR7kIVPfbmB86Rbh" target="_blank" rel="noopener" aria-label="Spotify"><svg><use href="#i-spotify"/></svg></a>
     </div>
-    <span>© 2026 Over The Wall — The Official Podcast</span>
+    <span><span data-t="footer">© 2026 Over The Wall — The Official Podcast</span></span>
   </footer>
 </main>
 
@@ -501,6 +537,26 @@ footer{margin-top:28px;display:flex;flex-direction:column;align-items:center;gap
   // maxresdefault manca su alcuni video: ripiega sulla miniatura standard
   window.otwThumbFallback=function(img,id){img.onerror=null;img.src='https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'};
 
+  /* Personalizzazioni della dashboard (data/config.json): stesse regole di scripts/config.mjs */
+  var CFG={};
+  var md=function(s){return esc(s).replace(/\*([^*\n]+)\*/g,'<em>$1</em>').replace(/\r?\n/g,'<br>')};
+  var safeUrl=function(u,img){u=String(u||'').trim();if(!u)return '';if(/^https?:\/\//i.test(u))return u;
+    if(!img&&/^mailto:[^\s"<>]+$/i.test(u))return u;if(img&&/^(\.\/)?assets\/[\w\-./]+$/i.test(u)&&u.indexOf('..')<0)return u;return ''};
+  var pick=function(group,key,auto){return safeUrl(CFG[group]&&CFG[group][key],group==='immagini')||auto};
+  function applyConfig(c){
+    CFG=c||{};
+    var t=CFG.testi||{},l=CFG.link||{},im=CFG.immagini||{};
+    document.querySelectorAll('[data-t]').forEach(function(el){var v=t[el.getAttribute('data-t')];if(typeof v==='string'&&v.trim())el.innerHTML=md(v)});
+    document.querySelectorAll('[data-l]').forEach(function(el){var k=el.getAttribute('data-l');if(k==='email')return;var u=safeUrl(l[k]);if(u)el.href=u});
+    document.querySelectorAll('[data-i]').forEach(function(el){var u=safeUrl(im[el.getAttribute('data-i')],true);if(u)el.src=u});
+    var mail=String(l.email||'').trim();
+    if(/^[^\s@"<>]+@[^\s@"<>]+\.[^\s@"<>]+$/.test(mail)){
+      document.querySelectorAll('[data-l="email"]').forEach(function(el){el.href='mailto:'+mail});
+      document.querySelectorAll('[data-copy]').forEach(function(el){el.setAttribute('data-copy',mail)});
+      document.querySelectorAll('[data-t="email"]').forEach(function(el){el.textContent=mail});
+    }
+  }
+
   function parseTitle(t){
     var m=t.match(/^(.*?)\s*[-–—]\s*CON\s+(.+?)\s*\(/i)||t.match(/^(.*?)\s*[-–—]\s*EP\.?\s*\d+\s*CON\s+(.+)$/i);
     return m?{headline:m[1],guest:m[2]}:{headline:t,guest:''};
@@ -510,32 +566,84 @@ footer{margin-top:28px;display:flex;flex-direction:column;align-items:center;gap
     $('sp-latest-title').textContent=p.guest?p.headline+' — CON '+p.guest.toUpperCase():s.title;
     var k=s.title.match(/\bS\s*(\d+)/i),n=s.title.match(/\bEP\.?\s*(\d+)/i);
     $('sp-latest-kicker').textContent='Ultimo episodio'+(n?' · '+(k?'S'+k[1]+' · ':'')+'EP.'+n[1]:'');
-    if(s.url&&/\/episode\//.test(s.url)){$('sp-latest-card').href=s.url;$('sp-latest-btn').href=s.url;$('hero-sp').href=s.url}
+    var u=pick('link','episodio_spotify',s.url&&/\/episode\//.test(s.url)?s.url:'');
+    if(u){$('sp-latest-card').href=u;$('sp-latest-btn').href=u;$('hero-sp').href=u}
+  }
+  /* Gallery episodi: frecce, barra di avanzamento e scorrimento automatico */
+  function initRail(){
+    var rail=$('eps-rail'),list=$('eps-list'),bar=$('eps-bar'),box=$('eps');
+    if(!rail||rail.dataset.ready)return;rail.dataset.ready='1';
+    var reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+    var items=function(){return list.children};
+    var pad=function(){return parseFloat(getComputedStyle(list).scrollPaddingLeft)||0};
+    var max=function(){return list.scrollWidth-list.clientWidth};
+    var idx=function(){var it=items(),x=list.scrollLeft,b=0,d=1e9;for(var i=0;i<it.length;i++){var k=Math.abs(it[i].offsetLeft-pad()-x);if(k<d){d=k;b=i}}return b};
+    var go=function(i){var it=items();i=Math.max(0,Math.min(it.length-1,i));list.scrollTo({left:it[i].offsetLeft-pad(),behavior:reduce?'auto':'smooth'})};
+    var update=function(){
+      var m=max(),x=list.scrollLeft;
+      rail.classList.toggle('at-start',x<4);
+      rail.classList.toggle('at-end',x>m-4);
+      bar.style.width=(m>0?Math.max(12,(x+list.clientWidth)/list.scrollWidth*100):100)+'%';
+      var t=list.querySelector('.ep-thumb');if(t)rail.style.setProperty('--nt',(t.offsetTop+t.offsetHeight/2)+'px');
+    };
+    var stopped=false,visible=false,hover=false,timer=null,DELAY=3200;
+    var stop=function(){
+      if(stopped)return;stopped=true;clearTimeout(timer);box.classList.add('touched');
+      try{if(typeof window.clarity==='function')window.clarity('event','scorri_episodi')}catch(_){}
+    };
+    var tick=function(){
+      clearTimeout(timer);if(stopped||reduce)return;
+      var atEnd=list.scrollLeft>max()-4;
+      timer=setTimeout(function(){
+        if(stopped)return;
+        if(visible&&!hover&&!document.hidden){if(list.scrollLeft>max()-4)go(0);else go(idx()+1)}
+        tick();
+      },atEnd?DELAY+1600:DELAY);
+    };
+    rail.addEventListener('click',function(e){
+      var b=e.target.closest('.eps-nav');if(!b)return;stop();
+      var it=items(),per=Math.max(1,Math.floor((list.clientWidth+4)/it[0].offsetWidth));
+      go(idx()+per*(+b.dataset.dir));
+    });
+    ['pointerdown','touchstart','keydown'].forEach(function(t){list.addEventListener(t,stop,{passive:true})});
+    list.addEventListener('wheel',function(e){if(Math.abs(e.deltaX)>Math.abs(e.deltaY))stop()},{passive:true});
+    list.addEventListener('focusin',stop);
+    rail.addEventListener('mouseenter',function(){hover=true});
+    rail.addEventListener('mouseleave',function(){hover=false});
+    var raf=0;
+    list.addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(function(){raf=0;update()})},{passive:true});
+    window.addEventListener('resize',update);
+    list.addEventListener('load',update,true);
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(en){visible=en[0].isIntersecting&&en[0].intersectionRatio>=.5},{threshold:[0,.5,1]}).observe(list);
+    }else visible=true;
+    update();tick();
   }
   function render(data){
     var eps=(data.youtube&&data.youtube.episodes)||[];
     if(eps.length){
-      var e=eps[0],img=$('yt-latest-img');
-      $('hero-latest').href=e.url;
-      $('yt-latest-btn').href=e.url;
-      $('yt-latest-card').href=e.url;
-      $('yt-latest-link').href=e.url;
+      var e=eps[0],img=$('yt-latest-img'),url=pick('link','episodio_youtube',e.url),thumb=pick('immagini','copertina_youtube',e.thumb);
+      $('hero-latest').href=url;
+      $('yt-latest-btn').href=url;
+      $('yt-latest-card').href=url;
+      $('yt-latest-link').href=url;
       $('yt-latest-link').setAttribute('aria-label','Guarda su YouTube: '+e.title);
       img.onerror=function(){otwThumbFallback(img,e.id)};
-      img.src=e.thumb;img.alt='Copertina episodio: '+e.title;
+      img.src=thumb;img.alt='Copertina episodio: '+e.title;
       $('yt-latest-kicker').textContent=[e.season?'Stagione '+e.season:'',e.episode?'Ep. '+e.episode:'',e.guest?'con '+nameCase(e.guest):''].filter(Boolean).join(' · ')||fmtDate(e.published);
       $('yt-latest-title').textContent=e.headline||e.title;
     }
-    var rest=eps.slice(1,7);
-    if(rest.length){
-      $('eps-list').innerHTML=rest.map(function(e){
+    var rest=eps.slice(0,12);
+    if(rest.length>1){
+      $('eps-list').innerHTML=rest.map(function(e,i){
         return '<li><a class="ep" href="'+esc(e.url)+'" target="_blank" rel="noopener">'+
-          '<span class="ep-thumb"><img src="'+esc(e.thumb)+'" width="1280" height="720" loading="lazy" alt="Copertina: '+esc(e.title)+'" onerror="otwThumbFallback(this,\''+esc(e.id)+'\')"><span class="mini-play"><svg><use href="#u-play"/></svg></span></span>'+
+          '<span class="ep-thumb"><img src="'+esc(e.thumb)+'" width="1280" height="720" loading="lazy" alt="Copertina: '+esc(e.title)+'" onerror="otwThumbFallback(this,\''+esc(e.id)+'\')">'+(i?'':'<span class="ep-new">Nuovo</span>')+'<span class="mini-play"><svg><use href="#u-play"/></svg></span></span>'+
           '<span class="ep-info"><span class="ep-tagrow">'+(label(e)?'<span class="ep-label">'+label(e)+'</span>':'')+'<span>'+fmtDate(e.published)+'</span></span>'+
           '<span class="ep-headline">'+esc(e.headline||e.title)+'</span>'+
           (e.guest?'<span class="ep-guest">con '+esc(nameCase(e.guest))+'</span>':'')+'</span></a></li>';
       }).join('');
       $('eps').hidden=false;
+      initRail();
     }
     var shorts=(data.youtube&&data.youtube.shorts)||[];
     if(shorts.length>=3){
@@ -546,7 +654,11 @@ footer{margin-top:28px;display:flex;flex-direction:column;align-items:center;gap
     if(data.spotify&&data.spotify.title) setSpotify(data.spotify);
   }
 
-  fetch('data/latest.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw r;return r.json()}).then(render).catch(function(){});
+  var getJSON=function(u){return fetch(u,{cache:'no-cache'}).then(function(r){if(!r.ok)throw r;return r.json()}).catch(function(){return null})};
+  Promise.all([getJSON('data/config.json'),getJSON('data/latest.json')]).then(function(r){
+    try{if(r[0])applyConfig(r[0])}catch(_){}
+    if(r[1])render(r[1]);
+  });
 })();
 
 document.querySelectorAll('[data-copy]').forEach(function(b){
