@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04T10:54:44.972Z",
+  "updated": "2026-12-04T19:39:39.332Z",
   "youtube": {
     "episodes": [
       {
@@ -137,6 +137,13 @@
     ],
     "shorts": [
       {
+        "id": "Z2aDp7HMrPM",
+        "title": "lo scudo verde è ILLEGALE? 🚫",
+        "published": "2026-12-04T12:00:31+00:00",
+        "url": "https://www.youtube.com/shorts/Z2aDp7HMrPM",
+        "thumb": "https://i.ytimg.com/vi/Z2aDp7HMrPM/oardefault.jpg"
+      },
+      {
         "id": "Upni3ExSK9Q",
         "title": "l’odissea del ponte da verrazzano 😂",
         "published": "2026-12-03T12:00:15+00:00",
@@ -149,13 +156,6 @@
         "published": "2026-12-02T12:00:15+00:00",
         "url": "https://www.youtube.com/shorts/OAxz2QfqjKU",
         "thumb": "https://i.ytimg.com/vi/OAxz2QfqjKU/oardefault.jpg"
-      },
-      {
-        "id": "7vLH-sM8uLA",
-        "title": "firenze è davvero MORTA? ⚜️",
-        "published": "2026-12-01T12:00:39+00:00",
-        "url": "https://www.youtube.com/shorts/7vLH-sM8uLA",
-        "thumb": "https://i.ytimg.com/vi/7vLH-sM8uLA/oardefault.jpg"
       }
     ]
   },
