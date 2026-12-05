@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04T19:39:39.332Z",
+  "updated": "2026-12-05T12:00:34.279Z",
   "youtube": {
     "episodes": [
       {
@@ -137,6 +137,13 @@
     ],
     "shorts": [
       {
+        "id": "DiINRVuU5SE",
+        "title": "SALVIAMO GLI ALBERI DI FIRENZE. 💜",
+        "published": "2026-12-05T12:00:09+00:00",
+        "url": "https://www.youtube.com/shorts/DiINRVuU5SE",
+        "thumb": "https://i.ytimg.com/vi/DiINRVuU5SE/oardefault.jpg"
+      },
+      {
         "id": "Z2aDp7HMrPM",
         "title": "lo scudo verde è ILLEGALE? 🚫",
         "published": "2026-12-04T12:00:31+00:00",
@@ -149,13 +156,6 @@
         "published": "2026-12-03T12:00:15+00:00",
         "url": "https://www.youtube.com/shorts/Upni3ExSK9Q",
         "thumb": "https://i.ytimg.com/vi/Upni3ExSK9Q/oardefault.jpg"
-      },
-      {
-        "id": "OAxz2QfqjKU",
-        "title": "alberto martini contro la sindaca e l’assessore alla mobilità di firenze ⚜️",
-        "published": "2026-12-02T12:00:15+00:00",
-        "url": "https://www.youtube.com/shorts/OAxz2QfqjKU",
-        "thumb": "https://i.ytimg.com/vi/OAxz2QfqjKU/oardefault.jpg"
       }
     ]
   },
