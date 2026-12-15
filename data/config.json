@@ -1,4 +1,17 @@
 {
+  "aspetto": {
+    "layout": "compatto"
+  },
+  "sezioni": {
+    "youtube": "si",
+    "episodi": "si",
+    "spotify": "si",
+    "tiktok": "si",
+    "instagram": "no",
+    "storia": "si",
+    "sostieni": "si",
+    "contatti": "si"
+  },
   "testi": {
     "hero_eyebrow": "The Official Podcast",
     "hero_quote": "Oltre ogni muro c'è una storia da raccontare.",
