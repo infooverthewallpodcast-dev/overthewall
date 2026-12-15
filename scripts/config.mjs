@@ -2,6 +2,8 @@
 //   testi    → { chiave: "testo" }   (*parola* = parola evidenziata in rosso, a capo = nuova riga)
 //   link     → { chiave: "https://…" } (episodio_youtube / episodio_spotify vuoti = ultimo episodio automatico)
 //   immagini → { chiave: "assets/… o https://…" } (copertina_youtube vuota = copertina automatica)
+//   aspetto  → { layout: "compatto" | "classico" }
+//   sezioni  → { youtube, episodi, spotify, tiktok, instagram, storia, sostieni, contatti: "si" | "no" } ("no" = nascosta)
 // Le stesse regole sono applicate dalla pagina (index.html) appena carica il file.
 
 const escHtml = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -21,9 +23,28 @@ export function safeUrl(u, { image = false } = {}) {
 
 const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
+export const SEZIONI = ['youtube', 'episodi', 'spotify', 'tiktok', 'instagram', 'storia', 'sostieni', 'contatti'];
+const TESSERE = ['spotify', 'tiktok', 'storia', 'sostieni']; // i 4 riquadri piccoli del layout compatto
+
+// Layout e sezioni nascoste diventano attributi di <div class="bento">; quello che manca in config.json resta com'è
+function aspetto(html, cfg) {
+  const attr = (name, value) => {
+    html = html.replace(new RegExp(`(<div class="bento"[^>]* ${name}=")([^"]*)(")`), (m, a, _o, b) => a + value + b);
+  };
+  const layout = cfg.aspetto?.layout;
+  if (layout === 'compatto' || layout === 'classico') attr('data-layout', layout);
+  if (cfg.sezioni) {
+    const nascoste = SEZIONI.filter(k => cfg.sezioni[k] === 'no');
+    attr('data-nascoste', nascoste.join(' '));
+    attr('data-tessere', TESSERE.filter(k => !nascoste.includes(k)).length);
+  }
+  return html;
+}
+
 // Riscrive in index.html tutti i segnaposto data-t / data-l / data-i
 export function bakeConfig(html, cfg) {
   if (!cfg) return html;
+  html = aspetto(html, cfg);
   for (const [k, v] of Object.entries(cfg.testi || {})) {
     if (typeof v !== 'string' || !v.trim()) continue;
     html = html.replace(new RegExp(`(<span data-t="${reEsc(k)}">)([\\s\\S]*?)(</span>)`, 'g'), (m, a, _o, b) => a + md(v) + b);
