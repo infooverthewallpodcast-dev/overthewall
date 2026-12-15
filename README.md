@@ -91,6 +91,16 @@ Salva le modifiche in `data/config.json`; l'Action le applica subito a `index.ht
 Per pubblicare serve una chiave GitHub personale (*Settings → Developer settings → Fine-grained tokens*),
 limitata al solo repository `overthewall` con permesso **Contents: Read and write**.
 
+## Layout e sezioni visibili
+
+Si scelgono dalla dashboard, sezione **Aspetto e sezioni**, oppure in `data/config.json`:
+
+- `aspetto.layout`: `"compatto"` (su telefono tutte le sezioni nella prima schermata, gallery episodi compresa) oppure `"classico"` (la versione precedente).
+- `sezioni.<nome>`: `"si"` mostra, `"no"` nasconde. Nomi: `youtube`, `episodi`, `spotify`, `tiktok`, `instagram`, `storia`, `sostieni`, `contatti`.
+
+Nascondere una sezione non cancella testi e link. Per vedere una combinazione senza pubblicarla (la visita non finisce in Clarity):
+`https://www.overthewallpodcast.com/?anteprima=1&layout=classico&nascoste=instagram,tiktok`
+
 ## Statistiche (Microsoft Clarity)
 Progetto Clarity `xv0p3lf83h`, lo stesso di prima. Oltre a registrazioni e mappe di calore, ogni clic sui pulsanti
 viene salvato come evento personalizzato (*Clarity → Filtri → Eventi personalizzati*):

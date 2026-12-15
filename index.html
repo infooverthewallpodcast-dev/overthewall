@@ -332,11 +332,209 @@ footer{margin-top:28px;display:flex;flex-direction:column;align-items:center;gap
   .eps-hint{justify-content:center}
   .eps-bar{flex:none;width:100%}
 }
+
+/* ---------- SEZIONI NASCOSTE (dashboard → data/config.json → "sezioni") ---------- */
+.bento[data-nascoste~="youtube"] .c-yt,.bento[data-nascoste~="episodi"] .c-eps,.bento[data-nascoste~="spotify"] .c-sp,
+.bento[data-nascoste~="tiktok"] .c-tt,.bento[data-nascoste~="instagram"] .c-ig,.bento[data-nascoste~="storia"] .c-story,
+.bento[data-nascoste~="sostieni"] .c-fund,.bento[data-nascoste~="contatti"] .c-collab{display:none}
+/* chi resta si allarga, così la griglia non ha buchi */
+.bento[data-nascoste~="youtube"] .c-hero{grid-column:span 12}
+.bento[data-nascoste~="storia"] .c-fund,.bento[data-nascoste~="sostieni"] .c-story{grid-column:span 12}
+@media (min-width:1024px){
+  .bento[data-layout="classico"][data-nascoste~="instagram"] :is(.c-sp,.c-tt),.bento[data-layout="classico"][data-nascoste~="tiktok"] :is(.c-sp,.c-ig),.bento[data-layout="classico"][data-nascoste~="spotify"] :is(.c-tt,.c-ig){grid-column:span 6}
+  .bento[data-layout="classico"][data-nascoste~="instagram"][data-nascoste~="tiktok"] .c-sp,.bento[data-layout="classico"][data-nascoste~="instagram"][data-nascoste~="spotify"] .c-tt,.bento[data-layout="classico"][data-nascoste~="tiktok"][data-nascoste~="spotify"] .c-ig{grid-column:span 12}
+}
+@media (max-width:1023px){
+  .bento[data-layout="classico"][data-nascoste~="tiktok"] .c-sp,.bento[data-layout="classico"][data-nascoste~="spotify"] .c-tt{grid-column:span 12}
+}
+
+/* ---------- LAYOUT COMPATTO (dashboard → "aspetto.layout") ----------
+   Riquadri piccoli per Spotify, TikTok, Storia e Sostieni: su telefono tutte le sezioni sono nella prima schermata.
+   data-tessere = quanti dei 4 riquadri sono visibili. Con data-layout="classico" queste regole non si applicano. */
+[data-layout="compatto"]{--tile:3}
+[data-layout="compatto"][data-tessere="3"]{--tile:4}
+[data-layout="compatto"][data-tessere="2"]{--tile:6}
+[data-layout="compatto"][data-tessere="1"]{--tile:12}
+.bento[data-layout="compatto"] :is(.c-sp,.c-tt,.c-story,.c-fund){grid-column:span var(--tile);gap:12px;padding:18px}
+[data-layout="compatto"] .c-ig{order:1}
+/* gallery episodi: subito sotto YouTube, più bassa; lo scorrimento automatico resta */
+[data-layout="compatto"] .c-eps{padding:14px 18px 12px;gap:8px}
+[data-layout="compatto"] .c-eps .eyebrow,[data-layout="compatto"] .eps-foot,[data-layout="compatto"] .ep-guest{display:none}
+[data-layout="compatto"] .eps-head{flex-wrap:nowrap;align-items:center;gap:10px}
+[data-layout="compatto"] .c-eps .title{font-size:24px;line-height:1.1}
+[data-layout="compatto"] .all-link{width:auto;min-height:36px;padding:0 12px;font-size:13px;white-space:nowrap;border-radius:10px}
+[data-layout="compatto"] .all-link svg{width:16px;height:16px}
+[data-layout="compatto"] .eps-list li{flex-basis:calc((100% - 20px) / 5.3)}
+[data-layout="compatto"] .eps-rail.at-start .eps-list{--fl:0px}
+[data-layout="compatto"] .ep{padding:5px 6px;gap:6px;border-radius:14px}
+[data-layout="compatto"] .ep-tagrow{display:none}
+[data-layout="compatto"] .ep-headline{font-size:14px;display:block;white-space:nowrap;text-overflow:ellipsis;line-height:1.25}
+[data-layout="compatto"] .ep-new{left:6px;top:6px;font-size:9px;padding:4px 6px}
+[data-layout="compatto"] .ep-thumb .mini-play{right:6px;bottom:6px;width:28px;height:20px;border-radius:6px}
+[data-layout="compatto"] .ep-thumb .mini-play svg{width:10px;height:10px}
+[data-layout="compatto"] :is(.c-sp,.c-tt,.c-story,.c-fund) .title{font-size:26px;line-height:1.02}
+[data-layout="compatto"] .split{gap:12px}
+[data-layout="compatto"] .stretch{position:absolute;inset:0} /* fuori dal flusso: non occupa spazio nella card */
+[data-layout="compatto"] :is(.c-sp,.c-tt,.c-story,.c-fund) .desc{font-size:13px;line-height:1.45}
+[data-layout="compatto"] :is(.c-sp,.c-tt,.c-story,.c-fund) .btn{width:100%;min-height:46px;padding:0 10px;font-size:14px;gap:8px}
+[data-layout="compatto"] .btn>span{min-width:0;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+[data-layout="compatto"] :is(.player,.eq,.powered){display:none}
+[data-layout="compatto"] .c-sp .media-row{position:static}
+[data-layout="compatto"] .c-sp .cover{position:absolute;right:18px;top:18px;width:60px;height:60px}
+[data-layout="compatto"] .c-tt .clips{position:absolute;right:18px;top:18px;display:flex;gap:6px}
+[data-layout="compatto"] .c-tt .clips figure{width:38px;border-radius:8px;transform:none}
+[data-layout="compatto"] .c-tt .clips figure:nth-child(3),[data-layout="compatto"] .c-tt .clips svg{display:none}
+[data-layout="compatto"] .deco-mic{width:120px;height:120px;right:-22px;top:-14px;bottom:auto}
+[data-layout="compatto"] .deco-heart{width:116px;height:116px;right:-24px;top:-18px;bottom:auto}
+/* Instagram, se mostrato: una riga sola */
+[data-layout="compatto"] .c-ig{grid-column:1/-1;padding:16px 18px}
+[data-layout="compatto"] .ig-layout{flex-direction:row;text-align:left;gap:14px}
+[data-layout="compatto"] .ig-layout>.eyebrow,[data-layout="compatto"] .c-ig .tags,[data-layout="compatto"] .ig-name,[data-layout="compatto"] .ig-bio{display:none}
+[data-layout="compatto"] .c-ig .title{order:1;text-align:left;font-size:22px}
+[data-layout="compatto"] .ig-profile{flex-direction:row;gap:12px}
+[data-layout="compatto"] .ig-avatar{width:52px;height:52px;margin:0}
+[data-layout="compatto"] .ig-avatar img{border-width:2px}
+[data-layout="compatto"] .c-ig .ig-layout .btn{order:2;width:auto;margin:0 0 0 auto;align-self:center;min-height:44px;padding:0 18px;font-size:14px}
+
+@media (max-width:1023px){
+  .wrap:has([data-layout="compatto"]){padding-top:12px}
+  /* apertura: logo a sinistra, frase e social a destra */
+  [data-layout="compatto"] .c-hero{display:grid;grid-template-columns:auto 1fr;column-gap:16px;row-gap:6px;align-content:center;justify-items:start;text-align:left;padding:8px 14px}
+  [data-layout="compatto"] .c-hero>.eyebrow,[data-layout="compatto"] .hero-sub,[data-layout="compatto"] .follow>span{display:none}
+  [data-layout="compatto"] .c-hero h1{grid-row:1/3;align-self:center;line-height:0}
+  [data-layout="compatto"] .logo{width:54px;filter:drop-shadow(0 6px 10px rgba(11,11,12,.2))}
+  [data-layout="compatto"] .quote{font-size:15px;line-height:1.25;align-self:end}
+  [data-layout="compatto"] .follow{border:0;padding:0;margin:0;gap:8px;justify-content:flex-start;flex-wrap:nowrap}
+  [data-layout="compatto"] .follow .icon-btn{width:44px;height:36px;border-radius:11px}
+  [data-layout="compatto"] .follow .icon-btn svg{width:20px;height:20px}
+  /* i due pulsanti in alto ripeterebbero quelli dei blocchi subito sotto: tornano se il blocco YouTube è nascosto */
+  [data-layout="compatto"] .hero-actions{display:none}
+  [data-layout="compatto"][data-nascoste~="youtube"] .hero-actions{display:grid;grid-template-columns:1fr 1fr;grid-column:1/-1;max-width:none}
+  /* ultimo episodio: copertina a sinistra, titolo a destra */
+  [data-layout="compatto"] .c-yt{display:grid;grid-template-columns:minmax(0,47%) minmax(0,1fr);grid-template-rows:1fr auto;gap:7px 12px;padding:10px;align-items:center}
+  [data-layout="compatto"] .c-yt .thumb{grid-row:1/3}
+  [data-layout="compatto"] .c-yt>.eyebrow,[data-layout="compatto"] .c-yt>.eyebrow+div{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  [data-layout="compatto"] .thumb{border-radius:12px}
+  [data-layout="compatto"] .thumb .badge{left:6px;bottom:6px;font-size:9px;padding:4px 7px;gap:5px;letter-spacing:.02em}
+  [data-layout="compatto"] .thumb .play{right:6px;bottom:6px;width:34px;height:24px;border-radius:7px}
+  [data-layout="compatto"] .thumb .play svg{width:12px;height:12px;margin-left:2px}
+  [data-layout="compatto"] .ep-kicker{font-size:11px;line-height:1.35}
+  [data-layout="compatto"] .c-yt .ep-title{font-size:18px;line-height:1.08;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  [data-layout="compatto"] .c-yt .push{grid-column:2;margin:0}
+  [data-layout="compatto"] .ep-meta{gap:3px;align-self:end}
+  [data-layout="compatto"] .c-yt .btn{min-height:40px;padding:0 8px;font-size:14px;gap:7px;border-radius:12px}
+  /* riquadri */
+  .bento[data-layout="compatto"] :is(.c-sp,.c-tt,.c-story,.c-fund){padding:10px;gap:6px}
+  [data-layout="compatto"] .split{gap:6px}
+  [data-layout="compatto"] :is(.c-sp,.c-tt,.c-story,.c-fund) .desc{display:none}
+  [data-layout="compatto"] :is(.c-sp,.c-tt,.c-story,.c-fund) .title{font-size:17.5px;line-height:1.06}
+  [data-layout="compatto"] :is(.c-sp,.c-tt,.c-story,.c-fund) .eyebrow{display:none}
+  [data-layout="compatto"] :is(.c-sp,.c-tt,.c-story,.c-fund) .btn{min-height:36px;font-size:12.5px;border-radius:10px;letter-spacing:-.015em;padding:0 6px}
+  [data-layout="compatto"] :is(.c-sp,.c-tt,.c-story,.c-fund) .btn svg{display:none} /* il nome è già nel titolo del riquadro */
+  [data-layout="compatto"] .cta-row .btn{flex:1 1 100%}
+  [data-layout="compatto"] .c-sp .cover{right:10px;top:10px;width:37px;height:37px;border-radius:8px}
+  [data-layout="compatto"] .c-tt .clips{right:12px;top:9px;gap:0}
+  [data-layout="compatto"] .c-tt .clips figure{width:22px;border-radius:5px;transform:rotate(-5deg)}
+  [data-layout="compatto"] .c-tt .clips figure:nth-child(2){margin-left:-5px;transform:rotate(6deg)}
+  /* collaborazioni: una riga, copia e scrivi come icone */
+  .bento[data-layout="compatto"] .c-collab{flex-direction:row;align-items:center;flex-wrap:nowrap;gap:10px;padding:9px 12px 9px 14px}
+  [data-layout="compatto"] .c-collab>div:first-child{gap:2px!important;flex:1}
+  [data-layout="compatto"] .c-collab .eyebrow{display:none}
+  [data-layout="compatto"] .c-collab .title{font-size:17.5px}
+  [data-layout="compatto"] .mail{font-size:clamp(11.5px,3.2vw,15px);padding:3px 0;word-break:normal;overflow-wrap:anywhere}
+  .bento[data-layout="compatto"] .collab-actions{display:flex;flex-wrap:nowrap;gap:8px;width:auto}
+  .bento[data-layout="compatto"] .collab-actions .btn{width:44px;min-height:40px;padding:0;gap:0;border-radius:12px}
+  [data-layout="compatto"] .collab-actions .btn>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+@media (max-width:639px){
+  .wrap:has([data-layout="compatto"]){padding:7px 12px calc(24px + env(safe-area-inset-bottom))}
+  .bento[data-layout="compatto"]{--gap:7px;--radius:18px}
+  .bento[data-layout="compatto"] .c-collab{padding:6px 10px 6px 14px}
+  [data-layout="compatto"] .c-yt .btn{min-height:38px;font-size:13px;letter-spacing:-.01em;gap:6px;padding:0 6px}
+  [data-layout="compatto"] .c-yt .btn svg{width:17px;height:17px}
+  [data-layout="compatto"] .ep-kicker .con{display:none} /* il nome dell'ospite è già sulla copertina */
+  [data-layout="compatto"] .ep-kicker{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  [data-layout="compatto"] .c-yt .ep-title{font-size:16.5px;-webkit-line-clamp:2}
+  .bento[data-layout="compatto"]>:is(.c-sp,.c-tt,.c-story,.c-fund){grid-column:span 6!important}
+  /* numero dispari di riquadri: il primo visibile occupa tutta la riga */
+  .bento:is([data-tessere="1"],[data-tessere="3"])[data-layout="compatto"]>.c-sp,
+  .bento:is([data-tessere="1"],[data-tessere="3"])[data-layout="compatto"][data-nascoste~="spotify"]>.c-tt,
+  .bento[data-tessere="1"][data-layout="compatto"]>:is(.c-story,.c-fund){grid-column:1/-1!important}
+  .bento[data-layout="compatto"] :is(.c-sp,.c-tt,.c-story,.c-fund){padding:9px 10px}
+  /* etichetta e play stanno fianco a fianco anche a 360px */
+  [data-layout="compatto"] .thumb .badge{left:5px;bottom:5px;font-size:8.5px;padding:4px 6px;gap:4px;letter-spacing:0}
+  [data-layout="compatto"] .thumb .badge i{width:5px;height:5px}
+  [data-layout="compatto"] .thumb .play{right:5px;bottom:5px;width:27px;height:20px;border-radius:6px}
+  [data-layout="compatto"] .thumb .play svg{width:10px;height:10px;margin-left:1px}
+  [data-layout="compatto"] .c-ig{padding:12px 14px}
+  [data-layout="compatto"] .ig-layout{gap:10px}
+  [data-layout="compatto"] .c-ig .handle{display:none}
+  [data-layout="compatto"] .c-ig .title{font-size:19px}
+  [data-layout="compatto"] .ig-avatar{width:46px;height:46px}
+  [data-layout="compatto"] .c-ig .ig-layout .btn{padding:0 14px;font-size:13px}
+  [data-layout="compatto"] .c-eps{padding:9px 12px 7px;gap:3px}
+  [data-layout="compatto"] .c-eps .title{font-size:19px}
+  [data-layout="compatto"] .all-link{min-height:30px;padding:0 9px;font-size:11px;border-radius:9px;gap:6px}
+  [data-layout="compatto"] .all-link::after{content:"";position:absolute;inset:-8px} /* area di tocco più alta del pulsante */
+  [data-layout="compatto"] .all-link svg{width:14px;height:14px}
+  [data-layout="compatto"] .eps-rail{margin:0 -12px}
+  [data-layout="compatto"] .eps-list{padding:0 8px;scroll-padding-left:8px;gap:0}
+  [data-layout="compatto"] .eps-list li{flex-basis:39.5%}
+  [data-layout="compatto"] .ep{padding:3px 4px;gap:4px}
+  [data-layout="compatto"] .ep-thumb{border-radius:9px}
+  [data-layout="compatto"] .ep-headline{font-size:12px}
+  [data-layout="compatto"] .ep-new{left:4px;top:4px;font-size:8px;padding:3px 5px;border-radius:5px}
+  [data-layout="compatto"] .ep-thumb .mini-play{right:4px;bottom:4px;width:22px;height:16px;border-radius:5px}
+}
+@media (max-width:374px){
+  [data-layout="compatto"] :is(.c-sp,.c-tt,.c-story,.c-fund) .btn{font-size:12px;letter-spacing:-.03em;padding:0 3px}
+}
+@media (min-width:640px) and (max-width:1023px){
+  [data-layout="compatto"] .c-hero{grid-template-columns:auto 1fr auto;column-gap:22px;padding:16px 24px}
+  [data-layout="compatto"] .c-hero h1{grid-row:1}
+  [data-layout="compatto"] .logo{width:78px}
+  [data-layout="compatto"] .quote{font-size:21px;align-self:center}
+  [data-layout="compatto"] .follow{width:auto;align-self:center}
+  [data-layout="compatto"] .follow .icon-btn{width:48px;height:48px}
+  [data-layout="compatto"] .ep-kicker{font-size:13px}
+  [data-layout="compatto"] .c-yt .ep-title{font-size:30px}
+  [data-layout="compatto"] .c-yt{column-gap:20px;padding:14px}
+  [data-layout="compatto"] .c-yt .btn{min-height:46px}
+  [data-layout="compatto"] .eps-list li{flex-basis:calc((100% - 20px) / 4.3)}
+  .bento[data-layout="compatto"] :is(.c-sp,.c-tt,.c-story,.c-fund){padding:14px;gap:10px}
+  [data-layout="compatto"] :is(.c-sp,.c-tt,.c-story,.c-fund) .title{font-size:20px}
+  [data-layout="compatto"] :is(.c-sp,.c-tt,.c-story,.c-fund) .btn{min-height:42px}
+}
+@media (min-width:1024px){
+  .wrap:has([data-layout="compatto"]){padding-top:20px}
+  .bento[data-layout="compatto"]{--gap:14px}
+  [data-layout="compatto"] .c-hero{gap:11px;padding-top:16px;padding-bottom:16px}
+  [data-layout="compatto"] .logo{width:82px}
+  [data-layout="compatto"] .hero-sub{display:none}
+  [data-layout="compatto"] .follow{padding-top:11px;margin-top:0}
+  /* ultimo episodio: copertina a sinistra, titolo a destra, pulsante sotto */
+  [data-layout="compatto"] .c-yt{display:grid;grid-template-columns:minmax(0,62%) minmax(0,1fr);gap:8px 18px;padding:18px 22px;align-content:space-between;align-items:center}
+  [data-layout="compatto"] .c-yt>.eyebrow,[data-layout="compatto"] .c-yt>.eyebrow+div,[data-layout="compatto"] .c-yt .push{grid-column:1/-1;margin:0}
+  [data-layout="compatto"] .c-yt .desc{display:none}
+  [data-layout="compatto"] .c-yt .ep-title{font-size:23px}
+  .bento[data-layout="compatto"] :is(.c-sp,.c-tt,.c-story,.c-fund){padding:14px 16px;gap:10px}
+  [data-layout="compatto"] .split{gap:10px}
+  [data-layout="compatto"] :is(.c-sp,.c-tt,.c-story,.c-fund) :is(.desc,.eyebrow){display:none}
+  [data-layout="compatto"] :is(.c-sp,.c-tt,.c-story,.c-fund) .title{font-size:22px}
+  [data-layout="compatto"] :is(.c-sp,.c-tt,.c-story,.c-fund) .btn{min-height:42px}
+  [data-layout="compatto"] .c-sp .cover{right:16px;top:14px;width:46px;height:46px;border-radius:10px}
+  [data-layout="compatto"] .c-tt .clips{right:16px;top:12px}
+  [data-layout="compatto"] .c-tt .clips figure{width:28px;border-radius:6px}
+  .bento[data-layout="compatto"] .c-collab{padding:14px 22px}
+  [data-layout="compatto"] .c-collab .eyebrow{display:none}
+  [data-layout="compatto"] .c-collab .title{font-size:24px}
+  [data-layout="compatto"] .mail{padding:2px 0;font-size:16px}
+}
 </style>
 
 <!-- Microsoft Clarity -->
 <script>
-  (function(c,l,a,r,i,t,y){
+  /[?&]anteprima=1/.test(location.search)||(function(c,l,a,r,i,t,y){
       c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
       t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
       y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
@@ -347,7 +545,7 @@ footer{margin-top:28px;display:flex;flex-direction:column;align-items:center;gap
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-youtube" viewBox="0 0 24 24"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></symbol><symbol id="i-spotify" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></symbol><symbol id="i-tiktok" viewBox="0 0 24 24"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></symbol><symbol id="i-instagram" viewBox="0 0 24 24"><path fill="currentColor" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></symbol><symbol id="i-gofundme" viewBox="0 0 24 24"><path fill="currentColor" d="M21.6236 4.0792l-4.2223 3.0705c-.6695.4892-.8127 1.4224-.3309 2.0922.4892.6698 1.4221.8128 2.0921.3312l4.2219-3.0706c.67-.4892.8127-1.4224.3313-2.0922a1.4883 1.4883 0 0 0-2.092-.3312zm-9.6483-1.1816c-.8278 0-1.4978.6698-1.4978 1.4976v2.5212c0 .8279.67 1.4977 1.4978 1.4977.8279 0 1.4974-.6698 1.4974-1.4977V4.3952c0-.8278-.6695-1.4976-1.4974-1.4976zM.2877 4.4103c-.4892.6698-.3387 1.603.3308 2.0922L4.841 9.573c.6695.4891 1.6029.3386 2.092-.3312.4893-.6698.3387-1.603-.3313-2.0922L2.3798 4.0792c-.6773-.4817-1.6107-.3387-2.092.331zm3.695 7.7893C6.1051 10.303 8.905 9.144 11.9753 9.144c3.0705 0 5.8702 1.159 7.9926 3.0555zm14.5556 1.6335c-1.3473 0-2.236.4433-2.8004.9926-.5948.587-1.0232 1.5058-1.0232 2.6497 0 1.302.5646 2.1445 1.0089 2.5885.843.843 1.926 1.0385 2.829 1.0385 1.4827 0 2.2804-.4586 2.7843-.9478.5043-.4892.7234-1.024.8284-1.4078H19.825c-.1056.2107-.279.3687-.4296.459-.3083.1656-.7368.1814-.797.1814-.5492 0-.8583-.1883-1.0088-.3388-.2933-.286-.4296-.7757-.4296-1.1445h5.095v-.2634c0-.7601-.12-1.9567-1.0833-2.8749-.8132-.7676-1.8358-.9325-2.6334-.9325zm.0601 1.5577c.241 0 .6845.0448 1.008.3684.1881.1882.3384.4744.399.7378h-2.77c.0455-.3085.2038-.5572.3694-.7378.2561-.2634.5797-.3684.9936-.3684zm-16.851-1.3549h2.446v.8279c.5795-.7 1.377-.9483 2.047-.9483.4893 0 .9482.1054 1.3171.3086.5044.2634.783.6397.948.9783.2786-.4892.6251-.7827.9335-.9482.4892-.2785.9632-.3387 1.4226-.3387.5038 0 1.3317.0753 1.8961.6247.61.5945.6397 1.4073.6397 1.8814v4.4553h-2.4459v-3.379c0-.7226-.0753-1.2117-.3533-1.4676-.1359-.1204-.324-.2258-.6397-.2258-.2786 0-.5044.0753-.7228.2785-.414.3988-.4437.9633-.4437 1.302v3.507H6.346v-3.3791c0-.6548-.0454-1.1816-.324-1.4676-.2106-.2258-.4891-.2784-.7374-.2784-.2634 0-.474.0451-.6695.2483-.429.414-.429 1.0687-.429 1.4977v3.3791H1.74v-6.856Z"/></symbol><symbol id="i-googleforms" viewBox="0 0 24 24"><path fill="currentColor" d="M14.727 6h6l-6-6v6zm0 .727H14V0H4.91c-.905 0-1.637.732-1.637 1.636v20.728c0 .904.732 1.636 1.636 1.636h14.182c.904 0 1.636-.732 1.636-1.636V6.727h-6zM7.91 17.318a.819.819 0 1 1 .001-1.638.819.819 0 0 1 0 1.638zm0-3.273a.819.819 0 1 1 .001-1.637.819.819 0 0 1 0 1.637zm0-3.272a.819.819 0 1 1 .001-1.638.819.819 0 0 1 0 1.638zm9 6.409h-6.818v-1.364h6.818v1.364zm0-3.273h-6.818v-1.364h6.818v1.364zm0-3.273h-6.818V9.273h6.818v1.363z"/></symbol><symbol id="u-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></symbol><symbol id="u-mic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><path d="M12 18v4"/></g></symbol><symbol id="u-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></g></symbol><symbol id="u-camera" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 13 5.2 3.5a.5.5 0 0 0 .8-.4V7.9a.5.5 0 0 0-.8-.4L16 11"/><rect x="2" y="6" width="14" height="12" rx="2"/></g></symbol><symbol id="u-mega" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></g></symbol><symbol id="u-send" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></g></symbol><symbol id="u-heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-7.5-4.6-10-9.3C.3 8.4 2.2 4 6.4 4c2.2 0 3.7 1.2 4.6 2.6h2C13.9 5.2 15.4 4 17.6 4 21.8 4 23.7 8.4 22 11.7 19.5 16.4 12 21 12 21z"/></symbol><symbol id="u-shake" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></g></symbol><symbol id="u-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></g></symbol><symbol id="u-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></g></symbol><symbol id="u-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></g></symbol></svg>
 
 <main class="wrap">
-  <div class="bento">
+  <div class="bento" data-layout="compatto" data-nascoste="instagram" data-tessere="4">
 
     <!-- HERO -->
     <section class="card light c-hero" aria-labelledby="h-hero">
@@ -543,8 +741,28 @@ footer{margin-top:28px;display:flex;flex-direction:column;align-items:center;gap
   var safeUrl=function(u,img){u=String(u||'').trim();if(!u)return '';if(/^https?:\/\//i.test(u))return u;
     if(!img&&/^mailto:[^\s"<>]+$/i.test(u))return u;if(img&&/^(\.\/)?assets\/[\w\-./]+$/i.test(u)&&u.indexOf('..')<0)return u;return ''};
   var pick=function(group,key,auto){return safeUrl(CFG[group]&&CFG[group][key],group==='immagini')||auto};
+  /* Aspetto e sezioni visibili: stesse regole di aspetto() in scripts/config.mjs.
+     ?layout=compatto|classico e ?nascoste=a,b servono solo all'anteprima della dashboard. */
+  var SEZIONI=['youtube','episodi','spotify','tiktok','instagram','storia','sostieni','contatti'],TESSERE=['spotify','tiktok','storia','sostieni'];
+  function applyLayout(layout,nascoste){
+    var g=document.querySelector('.bento');if(!g)return;
+    if(layout==='compatto'||layout==='classico')g.setAttribute('data-layout',layout);
+    if(nascoste){
+      nascoste=SEZIONI.filter(function(k){return nascoste.indexOf(k)>=0});
+      g.setAttribute('data-nascoste',nascoste.join(' '));
+      g.setAttribute('data-tessere',TESSERE.filter(function(k){return nascoste.indexOf(k)<0}).length);
+    }
+  }
+  var ANTEPRIMA=/[?&]anteprima=1/.test(location.search);
+  function previewLayout(){
+    if(!ANTEPRIMA)return;
+    var q=new URLSearchParams(location.search);
+    applyLayout(q.get('layout'),(q.get('nascoste')||'').split(','));
+  }
+  previewLayout();
   function applyConfig(c){
     CFG=c||{};
+    applyLayout((CFG.aspetto||{}).layout,CFG.sezioni&&SEZIONI.filter(function(k){return CFG.sezioni[k]==="no"}));previewLayout();
     var t=CFG.testi||{},l=CFG.link||{},im=CFG.immagini||{};
     document.querySelectorAll('[data-t]').forEach(function(el){var v=t[el.getAttribute('data-t')];if(typeof v==='string'&&v.trim())el.innerHTML=md(v)});
     document.querySelectorAll('[data-l]').forEach(function(el){var k=el.getAttribute('data-l');if(k==='email')return;var u=safeUrl(l[k]);if(u)el.href=u});
@@ -630,7 +848,8 @@ footer{margin-top:28px;display:flex;flex-direction:column;align-items:center;gap
       $('yt-latest-link').setAttribute('aria-label','Guarda su YouTube: '+e.title);
       img.onerror=function(){otwThumbFallback(img,e.id)};
       img.src=thumb;img.alt='Copertina episodio: '+e.title;
-      $('yt-latest-kicker').textContent=[e.season?'Stagione '+e.season:'',e.episode?'Ep. '+e.episode:'',e.guest?'con '+nameCase(e.guest):''].filter(Boolean).join(' · ')||fmtDate(e.published);
+      var num=[e.season?'Stagione '+e.season:'',e.episode?'Ep. '+e.episode:''].filter(Boolean).join(' · '),con=e.guest?'con '+nameCase(e.guest):'';
+      $('yt-latest-kicker').innerHTML=num&&con?esc(num)+'<span class="con"> · '+esc(con)+'</span>':esc(num||con||fmtDate(e.published));
       $('yt-latest-title').textContent=e.headline||e.title;
     }
     var rest=eps.slice(0,12);
