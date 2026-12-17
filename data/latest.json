@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05T12:00:34.279Z",
+  "updated": "2026-12-17T13:10:30.511Z",
   "youtube": {
     "episodes": [
       {
@@ -137,6 +137,13 @@
     ],
     "shorts": [
       {
+        "id": "wLMDgrdX1O8",
+        "title": "DOMANI ORE 13.",
+        "published": "2026-12-17T12:00:33+00:00",
+        "url": "https://www.youtube.com/shorts/wLMDgrdX1O8",
+        "thumb": "https://i.ytimg.com/vi/wLMDgrdX1O8/oardefault.jpg"
+      },
+      {
         "id": "DiINRVuU5SE",
         "title": "SALVIAMO GLI ALBERI DI FIRENZE. 💜",
         "published": "2026-12-05T12:00:09+00:00",
@@ -149,13 +156,6 @@
         "published": "2026-12-04T12:00:31+00:00",
         "url": "https://www.youtube.com/shorts/Z2aDp7HMrPM",
         "thumb": "https://i.ytimg.com/vi/Z2aDp7HMrPM/oardefault.jpg"
-      },
-      {
-        "id": "Upni3ExSK9Q",
-        "title": "l’odissea del ponte da verrazzano 😂",
-        "published": "2026-12-03T12:00:15+00:00",
-        "url": "https://www.youtube.com/shorts/Upni3ExSK9Q",
-        "thumb": "https://i.ytimg.com/vi/Upni3ExSK9Q/oardefault.jpg"
       }
     ]
   },
