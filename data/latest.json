@@ -1,7 +1,18 @@
 {
-  "updated": "2026-12-17T13:10:30.511Z",
+  "updated": "2026-12-18T16:16:32.406Z",
   "youtube": {
     "episodes": [
+      {
+        "id": "f1oAoyV1rz4",
+        "title": "QUANTO COSTA INSEGUIRE UN SOGNO? - CON DETTALELE (EP.7 S2)",
+        "published": "2026-12-18T12:00:17+00:00",
+        "headline": "QUANTO COSTA INSEGUIRE UN SOGNO?",
+        "guest": "DETTALELE",
+        "season": 2,
+        "episode": 7,
+        "url": "https://www.youtube.com/watch?v=f1oAoyV1rz4",
+        "thumb": "https://i.ytimg.com/vi/f1oAoyV1rz4/maxresdefault.jpg"
+      },
       {
         "id": "8XFKvHCiB3k",
         "title": "TRAMVIA, DEGRADO E SICUREZZA A FIRENZE - CON ALBERTO MARTINI (EP.6 S2)",
@@ -122,20 +133,16 @@
         "episode": 8,
         "url": "https://www.youtube.com/watch?v=0Og0InXAzao",
         "thumb": "https://i.ytimg.com/vi/0Og0InXAzao/maxresdefault.jpg"
-      },
-      {
-        "id": "N0nEkWyx8gc",
-        "title": "IL SORRISO COME RISPOSTA ALLE DIFFICOLTÀ - EP.7 CON ALESSIA PICCINI",
-        "published": "2026-05-15T12:00:43+00:00",
-        "headline": "IL SORRISO COME RISPOSTA ALLE DIFFICOLTÀ",
-        "guest": "ALESSIA PICCINI",
-        "season": 1,
-        "episode": 7,
-        "url": "https://www.youtube.com/watch?v=N0nEkWyx8gc",
-        "thumb": "https://i.ytimg.com/vi/N0nEkWyx8gc/maxresdefault.jpg"
       }
     ],
     "shorts": [
+      {
+        "id": "4pFOghX8kfw",
+        "title": "DETTALELE si racconta a Over The Wall ❤️",
+        "published": "2026-12-18T12:00:16+00:00",
+        "url": "https://www.youtube.com/shorts/4pFOghX8kfw",
+        "thumb": "https://i.ytimg.com/vi/4pFOghX8kfw/oardefault.jpg"
+      },
       {
         "id": "wLMDgrdX1O8",
         "title": "DOMANI ORE 13.",
@@ -149,13 +156,6 @@
         "published": "2026-12-05T12:00:09+00:00",
         "url": "https://www.youtube.com/shorts/DiINRVuU5SE",
         "thumb": "https://i.ytimg.com/vi/DiINRVuU5SE/oardefault.jpg"
-      },
-      {
-        "id": "Z2aDp7HMrPM",
-        "title": "lo scudo verde è ILLEGALE? 🚫",
-        "published": "2026-12-04T12:00:31+00:00",
-        "url": "https://www.youtube.com/shorts/Z2aDp7HMrPM",
-        "thumb": "https://i.ytimg.com/vi/Z2aDp7HMrPM/oardefault.jpg"
       }
     ]
   },
