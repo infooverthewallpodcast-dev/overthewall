@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T12:30:02.261Z",
+  "updated": "2026-12-20T13:23:09.775Z",
   "youtube": {
     "episodes": [
       {
@@ -137,6 +137,13 @@
     ],
     "shorts": [
       {
+        "id": "CPZQV6E5TZk",
+        "title": "nella musica bisogna scendere a compromessi? 🧾",
+        "published": "2026-12-20T12:00:35+00:00",
+        "url": "https://www.youtube.com/shorts/CPZQV6E5TZk",
+        "thumb": "https://i.ytimg.com/vi/CPZQV6E5TZk/oardefault.jpg"
+      },
+      {
         "id": "1pa5mf6tQWs",
         "title": "l’apertura del concerto di irene grandi 🎤",
         "published": "2026-12-19T12:00:05+00:00",
@@ -149,13 +156,6 @@
         "published": "2026-12-18T12:00:16+00:00",
         "url": "https://www.youtube.com/shorts/4pFOghX8kfw",
         "thumb": "https://i.ytimg.com/vi/4pFOghX8kfw/oardefault.jpg"
-      },
-      {
-        "id": "wLMDgrdX1O8",
-        "title": "DOMANI ORE 13.",
-        "published": "2026-12-17T12:00:33+00:00",
-        "url": "https://www.youtube.com/shorts/wLMDgrdX1O8",
-        "thumb": "https://i.ytimg.com/vi/wLMDgrdX1O8/oardefault.jpg"
       }
     ]
   },
