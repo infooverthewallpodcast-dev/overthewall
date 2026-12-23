@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T19:00:24.367Z",
+  "updated": "2026-12-23T17:21:38.844Z",
   "youtube": {
     "episodes": [
       {
@@ -137,6 +137,13 @@
     ],
     "shorts": [
       {
+        "id": "HkSt4OY_3QY",
+        "title": "la prima canzone di DETTALELE 🎤",
+        "published": "2026-12-23T12:00:07+00:00",
+        "url": "https://www.youtube.com/shorts/HkSt4OY_3QY",
+        "thumb": "https://i.ytimg.com/vi/HkSt4OY_3QY/oardefault.jpg"
+      },
+      {
         "id": "mzzypR3nbN4",
         "title": "l’importanza dei nonni. ❤️",
         "published": "2026-12-21T12:00:14+00:00",
@@ -149,13 +156,6 @@
         "published": "2026-12-20T12:00:35+00:00",
         "url": "https://www.youtube.com/shorts/CPZQV6E5TZk",
         "thumb": "https://i.ytimg.com/vi/CPZQV6E5TZk/oardefault.jpg"
-      },
-      {
-        "id": "1pa5mf6tQWs",
-        "title": "l’apertura del concerto di irene grandi 🎤",
-        "published": "2026-12-19T12:00:05+00:00",
-        "url": "https://www.youtube.com/shorts/1pa5mf6tQWs",
-        "thumb": "https://i.ytimg.com/vi/1pa5mf6tQWs/oardefault.jpg"
       }
     ]
   },
