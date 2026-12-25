@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T17:21:38.844Z",
+  "updated": "2026-12-25T13:52:31.083Z",
   "youtube": {
     "episodes": [
       {
@@ -137,6 +137,13 @@
     ],
     "shorts": [
       {
+        "id": "q2gc4aRhjio",
+        "title": "l’importanza del TALENTO. 💪🏻",
+        "published": "2026-12-25T12:00:34+00:00",
+        "url": "https://www.youtube.com/shorts/q2gc4aRhjio",
+        "thumb": "https://i.ytimg.com/vi/q2gc4aRhjio/oardefault.jpg"
+      },
+      {
         "id": "HkSt4OY_3QY",
         "title": "la prima canzone di DETTALELE 🎤",
         "published": "2026-12-23T12:00:07+00:00",
@@ -149,13 +156,6 @@
         "published": "2026-12-21T12:00:14+00:00",
         "url": "https://www.youtube.com/shorts/mzzypR3nbN4",
         "thumb": "https://i.ytimg.com/vi/mzzypR3nbN4/oardefault.jpg"
-      },
-      {
-        "id": "CPZQV6E5TZk",
-        "title": "nella musica bisogna scendere a compromessi? 🧾",
-        "published": "2026-12-20T12:00:35+00:00",
-        "url": "https://www.youtube.com/shorts/CPZQV6E5TZk",
-        "thumb": "https://i.ytimg.com/vi/CPZQV6E5TZk/oardefault.jpg"
       }
     ]
   },
